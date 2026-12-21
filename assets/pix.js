@@ -31,11 +31,28 @@ p += emv("58", "BR") + emv("59", PIX_NAME) + emv("60", PIX_CITY)
 + emv("62", emv("05", "***")) + "6304";
 return p + crc16(p);
 }
+
+document.querySelectorAll("[data-pix-qr]").forEach(function(qrBox){
+var amount=qrBox.getAttribute("data-pix-qr");
+var code=pixPayload(amount);
+var wrap=qrBox.closest(".pix-box")||document;
+var codeBox=wrap.querySelector('[data-pix-code="'+amount+'"]');
+var copyBtn=wrap.querySelector('[data-pix-copy="'+amount+'"]');
+if(codeBox)codeBox.value=code;
+try{var qr=qrcode(0,"M");qr.addData(code);qr.make();qrBox.innerHTML=qr.createSvgTag({cellSize:5,margin:12,scalable:true});}catch(e){qrBox.innerHTML="";}
+if(copyBtn)copyBtn.addEventListener("click",function(){
+if(typeof copyText==="function"){copyText(code,"Código Pix copiado! Cole no aplicativo do seu banco.");}
+else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code);}
+else if(codeBox){var d=codeBox.closest("details");if(d)d.open=true;codeBox.select();}
+});
+});
+
 var qrBox = document.getElementById("pixQr");
 var codeBox = document.getElementById("pixCode");
 var copyBtn = document.getElementById("pixCopy");
 var currentCode = pixPayload();
 function update(){
+if(!qrBox||!codeBox)return;
 codeBox.value = currentCode;
 try {
 var qr = qrcode(0, "M");
@@ -66,7 +83,7 @@ amountHint.textContent = amount
 : "Outro valor: o QR Code e o código Pix vão sem valor fixo — digite quanto você quer doar no aplicativo do seu banco.";
 });
 });
-copyBtn.addEventListener("click", function(){
+if(copyBtn)copyBtn.addEventListener("click", function(){
 if (typeof copyText === "function"){
 copyText(currentCode, "Código Pix copiado! Cole no aplicativo do seu banco.");
 } else if (navigator.clipboard && navigator.clipboard.writeText){
