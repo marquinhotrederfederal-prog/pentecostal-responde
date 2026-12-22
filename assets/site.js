@@ -106,14 +106,14 @@ function renderSearch(){
   "Nada encontrado com essa palavra. Tente outra — ou faça a sua pergunta.";
  hits.forEach(function(h){var li=document.createElement("li"),a=document.createElement("a");
   a.href=PREFIX+h.p.u;
-  a.innerHTML="<b></b><span></span><em></em>";
+  a.innerHTML="<em class=pr-search-type></em><b class=pr-search-title></b><span class=pr-search-snippet></span>";
   a.querySelector("b").textContent=h.p.t;
   a.querySelector("span").textContent=h.p.d;
   a.querySelector("em").textContent=h.p.y||"";
   li.appendChild(a);results.appendChild(li);});}
 function openSearch(term){
  if(!overlay)return;
- overlay.hidden=false;document.body.style.overflow="hidden";
+ overlay.hidden=false;overlay.classList.add("open");document.body.style.overflow="hidden";
  if(term!=null)input.value=term;
  setTimeout(function(){input.focus();},30);
  if(INDEX){renderSearch();return;}
@@ -122,7 +122,7 @@ function openSearch(term){
  .then(function(data){INDEX=data;loading=false;renderSearch();})
  .catch(function(){loading=false;
   status.textContent="Não foi possível carregar a busca agora. Confira a conexão.";});}
-function closeSearch(){if(!overlay)return;overlay.hidden=true;document.body.style.overflow="";}
+function closeSearch(){if(!overlay)return;overlay.hidden=true;overlay.classList.remove("open");document.body.style.overflow="";}
 if(overlay&&input&&form&&results){
  if(openBtn)openBtn.addEventListener("click",function(){openSearch();});
  if(closeBtn)closeBtn.addEventListener("click",closeSearch);
