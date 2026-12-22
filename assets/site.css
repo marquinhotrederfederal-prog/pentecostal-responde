@@ -639,3 +639,58 @@ header .search-btn,header .ask-btn{font-size:.80rem}
   header nav a.donate-link,header nav a.cta{font-size:.82rem}
   header .brand b{font-size:.88rem}
 }
+
+/* Correção v19 (2026-12-22, ordem de Marcos — "vai alterando e
+   conferindo, está autorizado"): na janela dele (638px) o menu estava
+   colado, sem respiro entre os índices, com o primeiro índice por
+   inteiro espremido contra "Livros"; o título "Perguntas", o texto de
+   abertura e o selo estavam grandes e havia uma faixa clara vazia
+   exagerada abaixo do menu (padding de 52px da seção + 26px da folha).
+   Causa medida: os 10 índices somavam 579px colados (gap 0, respiro
+   lateral de ~1,5px por item) numa largura útil de 607px.
+   Correção na faixa de PC estreito/tablet (481–900px e aparelho com
+   mouse até 900px): letra do menu min(.66rem,1.58vw) — cerca de 10px
+   na janela dele — com respiro lateral maior, gap entre índices e
+   distribuição em toda a largura (space-between), mantendo
+   "Você pergunta, a Bíblia responde" por inteiro, numa fileira só,
+   sem sobreposição nem aperto. Título, texto e selo descem ao padrão
+   normal e a faixa vazia encolhe (seção 16px, folha e faixa internas
+   menores). Configuração de celular só no celular de toque; capa
+   centralizada com margens equilibradas; mapas novos intactos
+   (seções dos mapas fora desta regra). */
+@media (min-width:481px) and (max-width:900px), (hover:hover) and (pointer:fine) and (max-width:900px){
+  header nav{width:100%;justify-content:space-between;gap:2px;padding:1px 2px 3px}
+  header nav>a,header nav>.nav-item{flex:0 0 auto}
+  header nav>a,header nav>.nav-item>button.nav-toggle{font-size:min(.66rem,1.58vw);padding:3px .30em;min-height:23px;letter-spacing:-.01em;white-space:nowrap}
+  header nav a.donate-link,header nav a.cta{font-size:min(.66rem,1.58vw);padding-inline:.6em}
+  main>section.block:not([id^="mapa"]):not([data-map-list]){padding-top:16px}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-sheet{padding:16px 18px 20px}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-band,
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-page-band{padding:18px 22px 16px;margin-bottom:16px}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-band .pb-tag,
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-page-band .pb-tag{font-size:.66rem;letter-spacing:.06em;line-height:1.45}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-band h2,
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-page-band h2{font-size:1.26rem;line-height:1.18;margin-top:4px}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-band p,
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-page-band p{font-size:.87rem;line-height:1.5;margin-top:8px}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .sec-head h1,
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .art h1{font-size:1.3rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .sec-head h2{font-size:1.14rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door{padding:18px 20px 16px}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door h3{font-size:1.14rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door-big{font-size:2rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door-icon{width:44px;height:44px;margin-bottom:2px}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door-icon svg{width:23px;height:23px}
+}
+@media (min-width:901px){
+  header nav{gap:4px}
+  main>section.block:not([id^="mapa"]):not([data-map-list]){padding-top:30px}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-band,
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-page-band{padding:24px 30px 22px;margin-bottom:18px}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-band .pb-tag,
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-page-band .pb-tag{font-size:.72rem;letter-spacing:.07em}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-band h2,
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-page-band h2{font-size:1.5rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-band p,
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-page-band p{font-size:.92rem}
+}
