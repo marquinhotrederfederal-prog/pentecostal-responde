@@ -379,3 +379,43 @@ header .search-btn svg,header .ask-btn svg,header .menu-btn svg{width:18px;heigh
   .hero .chip{padding:.42em .85em;min-height:2.3em}
   .hero .fe-hero-link{font-size:.84rem;line-height:1.5;margin-top:9px}
 }
+
+/* Correção v16 (2026-12-22, ordem de Marcos): na janela dele (638px, com a
+   escala do PC) a barra azul ainda parecia alta em duas fileiras, o menu
+   apertado com letra pequena e título/texto/busca grandes como celular.
+   Conferência medida: na v15 o menu somava 631px numa largura útil de
+   618px e vazava 4px pela direita — por isso o aperto. Agora, na faixa de
+   PC estreito/tablet (481–900px e aparelho com mouse até 900px), as
+   setinhas dos submenus somem só nessa faixa (o submenu abre igual no
+   clique) e a letra do menu fica em 11,5px (0,72rem) cabendo folgada numa fileira
+   só, sem vazar. Barra azul enxuta (marca, botões e fileira do menu
+   menores) e capa no padrão normal de site de PC nessa largura.
+   Fonte do menu é a mesma do código de antes dos mapas (Public Sans,
+   conferida no commit 0cdd97be9a), com as letras menores a pedido dele
+   (11,5px = 0,72rem na janela dele) e o símbolo/logo um pouco maior.
+   Configuração de celular só no celular de toque; capa centralizada com
+   margens equilibradas; mapas novos intactos. */
+@media (min-width:481px) and (max-width:900px), (hover:hover) and (pointer:fine) and (max-width:900px){
+  header .hbar{padding:2px 10px;row-gap:0;column-gap:6px;min-height:0}
+  header .brand{min-height:28px;gap:6px}
+  header .brand .mark{width:28px;height:28px;flex-basis:28px;border-radius:8px}
+  header .brand b{font-size:.78rem;line-height:1.1}
+  header .brand small{display:none}
+  header .search-btn,header .ask-btn{min-height:24px;padding:2px 8px;line-height:1.25;font-size:.71rem;gap:5px;border-radius:8px}
+  header .search-btn svg,header .ask-btn svg{width:13px;height:13px;flex-basis:13px}
+  header nav{padding:0 0 2px;gap:0;max-width:100%}
+  header nav .nav-toggle .chev{display:none}
+  header nav>a,header nav>.nav-item>button.nav-toggle{font-family:"Public Sans",system-ui,sans-serif;font-size:min(.72rem,1.82vw);padding:2px .20em;min-height:22px;gap:0;letter-spacing:-.01em;line-height:1.25}
+  header nav a.donate-link,header nav a.cta{font-size:min(.72rem,1.82vw);padding-inline:.55em}
+  .hero .wrap{padding-top:12px;padding-bottom:12px}
+  .hero .inner{max-width:620px}
+  .hero h1{font-size:1.08rem;line-height:1.2;margin:.32em 0 .28em}
+  .hero p.lead{font-size:.80rem;line-height:1.5;max-width:520px;margin-bottom:11px}
+  .hero .badge{font-size:.60rem;padding:.36em .78em}
+  .hero .searchbox{max-width:540px;padding:4px}
+  .hero .searchbox input{font-size:.81rem;min-height:33px;padding:6px 10px}
+  .hero .searchbox button{font-size:.81rem;min-height:33px;padding-inline:.95em}
+  .hero .chips span,.hero .chip{font-size:.72rem}
+  .hero .chip{padding:.40em .82em;min-height:2.25em}
+  .hero .fe-hero-link{font-size:.80rem;line-height:1.5;margin-top:8px}
+}
