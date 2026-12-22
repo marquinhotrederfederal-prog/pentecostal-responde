@@ -172,3 +172,16 @@ h2{font-size:clamp(1.3rem,3vw,1.65rem)}
   .hero .chips{justify-content:center}
   .hero .fe-hero-link{margin-inline:auto}
 }
+
+/* Correção v9 (2026-12-22, ordem de Marcos): comparação antes/depois dos mapas
+   mostrou que os mapas não alteraram fonte nenhuma; mesmo assim a letra da capa
+   desce um degrau para o padrão comum de site em todos os aparelhos, mantendo
+   centralização, margens equilibradas e os mapas intactos. */
+.hero h1{font-size:clamp(1.45rem,1.15rem + .9vw,2.25rem);line-height:1.2}
+.hero p.lead{font-size:.98rem;line-height:1.55}
+.hero .badge{font-size:.72rem}
+.hero .searchbox input{font-size:.95rem;min-height:46px}
+.hero .searchbox button{font-size:.95rem;min-height:46px}
+.hero .chips span,.hero .chip{font-size:.85rem}
+.brand b{font-size:.95rem}
+header .menu-btn,header .search-btn{font-size:.88rem}
