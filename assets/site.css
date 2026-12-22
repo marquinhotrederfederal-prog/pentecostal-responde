@@ -5214,3 +5214,49 @@ header .search-btn,header .ask-btn{font-size:.80rem}
   section:has(#artTitle) .cards .card .tag{font-size:0.640rem}
   section:has(#artTitle) .cards .card .go{font-size:0.621rem}
 }
+
+/* Correção v36 (2026-12-22, ordem de Marcos — vista geral na parte
+   de Estudos, passando por pasta, vistoria geral e atualizar, junto
+   com o padrão profissional): na vistoria pasta por pasta de Estudos
+   (Artigo do Dia, Índice de Temas, Avivalistas, Missões, Pentecostal
+   Mundial, História da Igreja, História da Igreja Brasileira,
+   Comentário de Livros, Galeria, Apologética e Contato, e páginas
+   de dentro) restavam grandes, fora das reduções anteriores, as
+   citações de versículo, os anos das biografias, as caixas de nomes
+   e legendas da História, os metas dos cartões de livros e de
+   Apologética, o texto miúdo do Contato, os números/categorias das
+   prateleiras e o anterior/próximo de Apologética. Agora no padrão
+   profissional, sem ficar pequeno demais no celular de toque. Menu
+   alinhado numa reta intocado, cartões lado a lado mantidos, capa
+   centralizada com margens equilibradas, configuração de celular só
+   no celular de toque, mapas novos intactos. */
+@media (min-width:481px), (hover:hover) and (pointer:fine){
+  body.area-letras-menores main>section.block:not([id^="mapa"]):not([data-map-list]) cite{font-size:0.66rem}
+  body.area-letras-menores main>section.block .bio-years{font-size:0.66rem}
+  body.area-letras-menores main>section.block .hist-namebox{font-size:0.70rem;min-height:96px}
+  body.area-letras-menores main>section.block figcaption{font-size:0.68rem}
+  body.area-letras-menores main>section.block .bl-meta{font-size:0.66rem}
+  body.area-letras-menores main>section.block .apo-meta{font-size:0.66rem}
+  body.area-letras-menores #apologetica .apo-meta{font-size:0.66rem}
+  body.area-letras-menores main>section.block small{font-size:0.68rem}
+  body.area-letras-menores main>section.block .egw-num{font-size:0.68rem}
+  body.area-letras-menores main>section.block .egw-cat{font-size:0.62rem}
+  body.area-letras-menores main>section.block .egw-card>span{font-size:0.62rem}
+  body.area-letras-menores main>section.block .apo-pager-link b{font-size:0.72rem}
+  body.area-letras-menores main>section.block .apo-pager-link span{font-size:0.62rem}
+}
+@media (max-width:480px){
+  body.area-letras-menores main>section.block:not([id^="mapa"]):not([data-map-list]) cite{font-size:0.75rem}
+  body.area-letras-menores main>section.block .bio-years{font-size:0.75rem}
+  body.area-letras-menores main>section.block .hist-namebox{font-size:0.78rem;min-height:84px}
+  body.area-letras-menores main>section.block figcaption{font-size:0.76rem}
+  body.area-letras-menores main>section.block .bl-meta{font-size:0.75rem}
+  body.area-letras-menores main>section.block .apo-meta{font-size:0.75rem}
+  body.area-letras-menores #apologetica .apo-meta{font-size:0.75rem}
+  body.area-letras-menores main>section.block small{font-size:0.76rem}
+  body.area-letras-menores main>section.block .egw-num{font-size:0.76rem}
+  body.area-letras-menores main>section.block .egw-cat{font-size:0.70rem}
+  body.area-letras-menores main>section.block .egw-card>span{font-size:0.70rem}
+  body.area-letras-menores main>section.block .apo-pager-link b{font-size:0.82rem}
+  body.area-letras-menores main>section.block .apo-pager-link span{font-size:0.70rem}
+}
