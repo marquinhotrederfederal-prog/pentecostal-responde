@@ -3578,3 +3578,36 @@ header .search-btn,header .ask-btn{font-size:.80rem}
   body.area-letras-menores main>section.block .apo-jump-card b{font-size:0.865rem}
   body.area-letras-menores main>section.block .card .tag{font-size:0.62rem}
 }
+
+/* Correção v32 (2026-12-22, ordem de Marcos — diminuir mais um pouco as
+   letras dos menus das pastas): nomes e descrições dos menus suspensos
+   (Sermões, Arminianismo, Estudos, Teologia e Bíblia) um degrau abaixo,
+   no padrão profissional e em proporção com o conteúdo atual do site,
+   com respiro menor em cada item para caberem mais pastas sem rolagem.
+   Menu alinhado numa reta intocado, cartões lado a lado mantidos, capa
+   centralizada com margens equilibradas, configuração de celular só no
+   celular de toque, mapas novos intactos. */
+@media (min-width:481px), (hover:hover) and (pointer:fine){
+  header nav .submenu{padding:6px}
+  header nav .submenu a{padding:7px 10px;min-height:36px}
+  header nav .submenu a b{font-size:.82rem;line-height:1.22}
+  header nav .submenu a span{font-size:.72rem;line-height:1.35;margin-top:1px}
+  header nav .submenu a.sub{padding-top:6px;padding-bottom:6px}
+  header nav .submenu a.sub b{font-size:.79rem}
+  header nav .submenu-group{font-size:.64rem;margin:8px 6px 2px;padding:8px 7px 3px}
+  header nav .submenu-group:first-child{margin-top:2px;padding-top:3px}
+}
+@media (min-width:481px) and (max-width:900px), (hover:hover) and (pointer:fine) and (max-width:900px){
+  header nav .submenu a b{font-size:.78rem}
+  header nav .submenu a span{font-size:.69rem}
+  header nav .submenu a.sub b{font-size:.75rem}
+  header nav .submenu-group{font-size:.62rem}
+}
+@media (max-width:480px){
+  header nav .submenu a{padding:10px 12px;min-height:44px}
+  header nav .submenu a b{font-size:.88rem;line-height:1.25}
+  header nav .submenu a span{font-size:.77rem;line-height:1.4}
+  header nav .submenu a.sub{padding-top:8px;padding-bottom:8px}
+  header nav .submenu a.sub b{font-size:.85rem}
+  header nav .submenu-group{font-size:.70rem}
+}
