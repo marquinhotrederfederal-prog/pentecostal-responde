@@ -303,3 +303,44 @@ header .menu-btn{font-size:.84rem}
   header nav>a,header nav>.nav-item>button.nav-toggle{font-size:min(.84rem,1.3vw);padding:5px .3em;min-height:30px}
   header nav a.donate-link,header nav a.cta{font-size:min(.84rem,1.3vw)}
 }
+
+/* Correção v14 (2026-12-22, ordem de Marcos): a barra azul de cima estava
+   muito grande e muito alta. Cabeçalho de volta ao padrão normal de site,
+   copiando o comportamento enxuto do código de antes da mudança dos mapas:
+   marca, botões Buscar/Perguntar e fileira do menu proporcionais, sem
+   esconder nenhum índice e sem quebrar o menu em duas fileiras. Mapas novos
+   intactos; configuração de celular só no celular de toque. */
+header .hbar{padding:5px 12px;row-gap:1px;column-gap:8px;min-height:54px}
+header .brand{min-height:40px;gap:7px}
+header .brand .mark{width:40px;height:40px;flex-basis:40px}
+header .brand b{font-size:.88rem;line-height:1.1}
+header .search-btn,header .ask-btn,header .menu-btn{min-height:40px;padding:7px 10px;font-size:.82rem;gap:6px}
+header .search-btn svg,header .ask-btn svg,header .menu-btn svg{width:18px;height:18px;flex-basis:18px}
+@media (min-width:481px), (hover:hover) and (pointer:fine){
+  header .hbar{padding:4px 16px;row-gap:1px;column-gap:8px;min-height:0}
+  header .brand{min-height:36px;gap:7px}
+  header .brand .mark{width:38px;height:38px;flex-basis:38px}
+  header .brand b{font-size:.86rem;line-height:1.1}
+  header .brand small{font-size:.60rem;line-height:1.15;letter-spacing:.03em}
+  header .search-btn,header .ask-btn{min-height:34px;padding:5px 9px;font-size:.80rem;gap:6px;border-radius:10px}
+  header .search-btn svg,header .ask-btn svg{width:16px;height:16px;flex-basis:16px}
+  header nav{padding:1px 0 3px;gap:0}
+  header nav>a,header nav>.nav-item>button.nav-toggle{font-size:min(.82rem,1.26vw);padding:3px .28em;min-height:27px;gap:.26em}
+  header nav a.donate-link,header nav a.cta{font-size:min(.82rem,1.26vw);padding-inline:.65em}
+}
+@media (max-width:600px) and ((min-width:481px) or ((hover:hover) and (pointer:fine))){
+  header .hbar{padding-inline:12px;column-gap:6px}
+  header .brand .mark{width:34px;height:34px;flex-basis:34px}
+  header .brand b{font-size:.82rem}
+  header .brand small{display:none}
+  header .search-btn,header .ask-btn{padding-inline:7px;font-size:.76rem}
+}
+@media (min-width:1024px){
+  header .hbar{padding:5px 20px}
+  header .brand .mark{width:42px;height:42px;flex-basis:42px}
+  header .brand b{font-size:.90rem}
+  header .brand small{font-size:.62rem}
+  header .search-btn,header .ask-btn{min-height:36px;padding:6px 10px;font-size:.82rem}
+  header nav>a,header nav>.nav-item>button.nav-toggle{font-size:.84rem;padding-block:4px;min-height:29px}
+  header nav a.donate-link,header nav a.cta{font-size:.84rem}
+}
