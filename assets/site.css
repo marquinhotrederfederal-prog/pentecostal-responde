@@ -185,3 +185,42 @@ h2{font-size:clamp(1.3rem,3vw,1.65rem)}
 .hero .chips span,.hero .chip{font-size:.85rem}
 .brand b{font-size:.95rem}
 header .menu-btn,header .search-btn{font-size:.88rem}
+
+/* Correção v10 (2026-12-22, ordem de Marcos): a foto dele já era a v9, mas com
+   escala/zoom de ~150% a largura CSS caía perto de 673px e acionava o menu de
+   celular (breakpoint antigo de 900px), escondendo os índices. Agora a
+   configuração de celular vale só até 600px: de 601px para cima (janela
+   estreita de PC, tablet e PC) os índices do menu principal aparecem abertos,
+   em linha própria que quebra conforme a largura. Capa mais um degrau para o
+   padrão comum de site, centralizada e com margens equilibradas. Mapas intactos. */
+.hero .wrap{padding-top:26px;padding-bottom:26px}
+.hero .inner{max-width:760px}
+.hero h1{font-size:clamp(1.35rem,1.05rem + .7vw,1.9rem);line-height:1.22}
+.hero p.lead{font-size:.95rem;line-height:1.55;max-width:600px}
+.hero .badge{font-size:.7rem;padding:.45em .9em}
+.hero .searchbox{max-width:620px;padding:5px}
+.hero .searchbox input{font-size:.92rem;min-height:42px;padding:9px 12px}
+.hero .searchbox button{font-size:.92rem;min-height:42px;padding-inline:1.1em}
+.hero .chips span,.hero .chip{font-size:.82rem}
+.brand b{font-size:.92rem}
+header .search-btn{font-size:.85rem;min-height:40px;padding:7px 11px}
+@media (min-width:601px){
+  header .hbar{flex-wrap:wrap;justify-content:flex-start;column-gap:10px;row-gap:4px;padding:8px 20px;min-height:0}
+  header .brand{min-height:42px}
+  header #prSearchBtn{margin-left:auto}
+  header .ask-btn{margin-left:0}
+  header .menu-btn{display:none!important}
+  header nav{position:static;display:flex!important;flex:1 1 100%;order:4;width:auto;margin:0;padding:2px 0 4px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px;background:transparent;border:0;box-shadow:none;max-height:none;overflow:visible}
+  header nav>a,header nav>.nav-item>button.nav-toggle{font-size:.86rem;padding:6px 7px;min-height:34px}
+  header nav>a,header nav>.nav-item{width:auto}
+  header nav>a,header nav>.nav-item>button.nav-toggle{width:auto;white-space:nowrap;text-align:center;justify-content:flex-start}
+  header nav a.books-link::after{content:none}
+  header nav a.donate-link,header nav a.cta{margin-top:0;font-size:.86rem}
+  header nav .nav-item{position:relative}
+  header nav .submenu{position:absolute;top:calc(100% + 10px);left:0;right:auto;min-width:324px;max-width:min(364px,92vw);max-height:calc(100dvh - 120px);overflow-y:auto;margin:0;padding:8px;box-shadow:0 22px 50px rgba(0,0,0,.28)}
+  header .search-btn .search-btn-label{display:inline}
+}
+@media (min-width:601px) and (max-width:1100px){
+  header nav .nav-full,header nav .cta-full{display:none!important}
+  header nav .nav-short,header nav .cta-short{display:inline!important}
+}
