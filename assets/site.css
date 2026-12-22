@@ -1348,3 +1348,55 @@ header .search-btn,header .ask-btn{font-size:.80rem}
   header nav .submenu a b{font-size:.95rem}
   header nav .submenu a span{font-size:.82rem}
 }
+
+/* Correção v24 (2026-12-22, ordem de Marcos — os três filósofos um do
+   lado do outro igual estava antes, aplicando para todo o site: cartões
+   lado a lado no site inteiro, inclusive os quatro do início numa
+   fileira só, diminuindo mais um pouco): as grades de cartões mantêm as
+   colunas do padrão de PC na janela dele, no tablet e no PC, em vez de
+   empilhar. Celular de toque (até 480px) continua com a configuração de
+   celular; mapas novos intactos (grades de mapas fora da regra). */
+@media (min-width:481px), (hover:hover) and (pointer:fine){
+  .cards,.pillars .wrap,.theme-grid,.armor-grid,.gal-grid,.sermon-trio,
+  .bib-jump,.recordings,.donate-steps,.buy-steps-3,.q-nums{
+    grid-template-columns:repeat(3,minmax(0,1fr))}
+  .arm-index{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .frases-home .arm-index{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cats,.pr-panel-grid,.bib-meta-grid,.apo-jump,.stats-grid,.timeline,
+  .curso-grid,.donate-amount-grid,.buy-steps{
+    grid-template-columns:repeat(4,minmax(0,1fr))}
+  .card-grid,.gal-folders,.pb-doors,.faith-grid,.bio-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards>*,.cats>*,.pr-panel-grid>*,.theme-grid>*,.arm-index>*,
+  .armor-grid>*,.gal-grid>*,.curso-grid>*,.bib-meta-grid>*,.apo-jump>*,
+  .timeline>*,.card-grid>*,.gal-folders>*,.pb-doors>*{min-width:0}
+}
+@media (min-width:481px) and (max-width:900px),
+       (hover:hover) and (pointer:fine) and (max-width:900px){
+  .cards{gap:10px}
+  .cards .card{padding:12px;gap:6px;border-radius:11px}
+  .cards .card img{border-radius:8px}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .card h3{font-size:.84rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .card p{font-size:.75rem;line-height:1.5}
+  .cards .card .tag{font-size:.62rem}
+  .cards .card .go{font-size:.74rem}
+  .cats{gap:9px}
+  .cats .cat{padding:11px}
+  .cats .cat b{font-size:.86rem}
+  .cats .cat span{font-size:.74rem;line-height:1.45}
+  .pr-panel{padding:24px 18px 20px}
+  .pr-panel-grid{gap:12px 8px;margin-top:20px}
+  .pr-panel-num{padding:4px 2px}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pr-panel-num .n{font-size:clamp(1.18rem,2.7vw,1.55rem)}
+  .pr-panel-num .l{font-size:.70rem;line-height:1.3}
+  .pillars .pillar{padding:10px 12px}
+  .pillars .pillar:first-child{padding-left:0}
+  .pillars .pillar b{font-size:.90rem}
+  .pillars .pillar span{font-size:.79rem;line-height:1.45}
+  .theme-grid,.armor-grid,.gal-grid,.sermon-trio,.recordings{gap:10px}
+  .arm-index{gap:2px 14px}
+  .arm-index a{padding:7px 2px}
+  .frases-home .arm-index{gap:10px}
+  .bib-meta-grid,.apo-jump,.timeline,.curso-grid{gap:9px}
+  .card-grid,.gal-folders,.pb-doors{gap:11px}
+}
