@@ -76,3 +76,6 @@ img,video{height:auto}
 form.askform input,form.askform select,form.askform textarea{max-width:100%}
 @media (max-width:900px){.buy-steps-3{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.buy-steps-3{grid-template-columns:1fr}}
+
+/* Margem esquerda da capa inicial alinhada ao topo/menu (aprovado por Marcos em 2026-12-22) */
+.hero .wrap,.pillars .wrap,.pillars+main.wrap{max-width:1360px;padding-inline:16px}
