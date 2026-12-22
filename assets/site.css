@@ -275,3 +275,31 @@ header .search-btn{font-size:.85rem;min-height:40px;padding:7px 11px}
   header nav .nav-toggle .chev{width:.82em;height:.82em;flex:0 0 .82em}
   header nav a.donate-link,header nav a.cta{padding-inline:.75em;font-size:min(.88rem,1.38vw)}
 }
+
+/* Correção v13 (2026-12-22, ordem de Marcos): fonte conferida de novo contra o
+   código de antes dos mapas (commit 0cdd97be9a) — antes o título da capa era
+   clamp(2.35rem,1.55rem + 1.65vw,4.15rem), o texto clamp(1.02rem,...,1.32rem)
+   e a busca clamp(1.02rem,...,1.25rem), ou seja, maior que o atual. Como ele
+   ainda acha um pouco grande na escala do PC dele, título, texto, busca,
+   etiquetas, marca, botões e menu descem um degrau abaixo do atual, no padrão
+   comum de site, sem ficar pequeno demais no celular, tablet e PC. Menu segue
+   numa fileira só, capa centralizada com margens equilibradas, configuração de
+   celular só no celular de toque e mapas novos intactos. */
+.hero .wrap{padding-top:22px;padding-bottom:22px}
+.hero .inner{max-width:720px}
+.hero h1{font-size:clamp(1.28rem,.98rem + .62vw,1.78rem);line-height:1.22}
+.hero p.lead{font-size:.9rem;line-height:1.55;max-width:580px}
+.hero .badge{font-size:.67rem;padding:.42em .85em}
+.hero .searchbox{max-width:600px;padding:5px}
+.hero .searchbox input{font-size:.88rem;min-height:40px;padding:8px 11px}
+.hero .searchbox button{font-size:.88rem;min-height:40px;padding-inline:1em}
+.hero .chips span,.hero .chip{font-size:.78rem}
+.hero .fe-hero-link{font-size:.9rem}
+.brand b{font-size:.88rem}
+.brand small{font-size:.66rem}
+header .search-btn{font-size:.82rem;min-height:38px;padding:6px 10px}
+header .menu-btn{font-size:.84rem}
+@media (min-width:481px), (hover:hover) and (pointer:fine){
+  header nav>a,header nav>.nav-item>button.nav-toggle{font-size:min(.84rem,1.3vw);padding:5px .3em;min-height:30px}
+  header nav a.donate-link,header nav a.cta{font-size:min(.84rem,1.3vw)}
+}
