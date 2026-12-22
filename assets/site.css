@@ -258,3 +258,20 @@ header .search-btn{font-size:.85rem;min-height:40px;padding:7px 11px}
   header nav .nav-full,header nav .cta-full{display:none!important}
   header nav .nav-short,header nav .cta-short{display:inline!important}
 }
+
+/* Correção v12 (2026-12-22, ordem de Marcos): menu principal numa fileira só,
+   na fileira de baixo do cabeçalho, no tamanho padrão normal, como estava
+   antes dos mapas — sem quebrar em duas fileiras na largura/escala dele, no
+   tablet e no PC. A letra do menu escala com a largura da janela (menor só o
+   necessário para caber numa linha, sem esconder nenhum índice) e volta ao
+   padrão de .88rem no PC. Base conferida no código de antes dos mapas
+   (commit 0cdd97be9a); mapas novos mantidos por cima, configuração de
+   celular só no celular de toque, capa centralizada com margens equilibradas. */
+@media (min-width:481px), (hover:hover) and (pointer:fine){
+  header nav{flex-wrap:nowrap;justify-content:center;gap:0}
+  header nav>a,header nav>.nav-item{flex:0 0 auto}
+  header nav>a,header nav>.nav-item>button.nav-toggle{font-size:min(.88rem,1.38vw);padding:6px .34em;min-height:32px}
+  header nav button.nav-toggle{gap:.28em}
+  header nav .nav-toggle .chev{width:.82em;height:.82em;flex:0 0 .82em}
+  header nav a.donate-link,header nav a.cta{padding-inline:.75em;font-size:min(.88rem,1.38vw)}
+}
