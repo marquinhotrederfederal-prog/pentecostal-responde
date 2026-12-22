@@ -65,3 +65,14 @@ a.pr-panel-num:hover{background:rgba(255,255,255,.08)}
 .pr-panel-note{color:#a9bcd9;font-size:.86rem;margin:16px 0 0}
 @media (max-width:900px){.pr-panel-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.pr-panel{padding:30px 18px 24px}.pr-panel-grid{gap:20px 10px;margin-top:26px}}
+
+/* Ajuste de telas 2026-12-22 (aprovado por Marcos): nada cortado nas laterais */
+body{overflow-x:clip}
+img,video,iframe,table{max-width:100%}
+img,video{height:auto}
+.buy-steps-3{grid-template-columns:repeat(3,1fr)}
+.buy-step,.receipt-grid>*{min-width:0}
+.buy-step span,.receipt-note,form.askform{overflow-wrap:anywhere}
+form.askform input,form.askform select,form.askform textarea{max-width:100%}
+@media (max-width:900px){.buy-steps-3{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.buy-steps-3{grid-template-columns:1fr}}
