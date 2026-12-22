@@ -79,3 +79,28 @@ form.askform input,form.askform select,form.askform textarea{max-width:100%}
 
 /* Margem esquerda da capa inicial alinhada ao topo/menu (aprovado por Marcos em 2026-12-22) */
 .hero .wrap,.pillars .wrap,.pillars+main.wrap{max-width:1360px;padding-inline:16px}
+
+/* Amostra centralizada 2026-12-22: site e pesquisa no meio no PC, celular sem mudança.
+   Texto da capa ajustado à tela: cresce suave na tela grande e diminui na pequena. */
+@media (min-width:1024px){
+  header .wrap,.hero .wrap,.pillars .wrap,.pillars+main.wrap{max-width:1440px;padding-inline:24px}
+  header .hbar{padding-inline:24px}
+  .brand b{font-size:clamp(1.02rem,.96rem + .18vw,1.22rem)}
+  .brand small{font-size:clamp(.72rem,.68rem + .1vw,.82rem)}
+  header .search-btn{font-size:clamp(.9rem,.84rem + .16vw,1.05rem)}
+  .hero .veil{background:linear-gradient(90deg,rgba(8,20,40,.42) 0%,rgba(8,20,40,.78) 24%,rgba(8,20,40,.88) 50%,rgba(8,20,40,.78) 76%,rgba(8,20,40,.42) 100%)}
+  .hero .inner{max-width:clamp(820px,62vw,1040px);margin-inline:auto;text-align:center}
+  .hero .badge{font-size:clamp(.78rem,.72rem + .12vw,.95rem);padding:.55em 1.05em}
+  .hero h1{font-size:clamp(2.35rem,1.55rem + 1.65vw,4.15rem);line-height:1.14;margin:.28em 0 .22em}
+  .hero p.lead{font-size:clamp(1.02rem,.92rem + .28vw,1.32rem);line-height:1.55;max-width:clamp(680px,46vw,820px);margin-inline:auto}
+  .hero .searchbox{max-width:clamp(720px,46vw,880px);margin-inline:auto;text-align:left}
+  .hero .searchbox input{font-size:clamp(1.02rem,.94rem + .22vw,1.25rem);min-height:clamp(48px,2.4vw,58px);padding:.65em .8em}
+  .hero .searchbox button{font-size:clamp(1rem,.94rem + .2vw,1.2rem);min-height:clamp(48px,2.4vw,58px);padding-inline:1.35em}
+  .hero .chips{justify-content:center}
+  .hero .chips span,.hero .chip{font-size:clamp(.88rem,.82rem + .16vw,1.05rem)}
+  .hero .chip{padding:.55em 1em;min-height:2.6em}
+  .hero .fe-hero-link{font-size:clamp(.95rem,.88rem + .2vw,1.14rem);line-height:1.55;max-width:clamp(760px,50vw,900px);margin-inline:auto}
+}
+@media (min-width:1441px){
+  header nav>a,header nav>.nav-item>button.nav-toggle{font-size:clamp(.92rem,.7rem + .22vw,1.05rem)}
+}
