@@ -224,3 +224,37 @@ header .search-btn{font-size:.85rem;min-height:40px;padding:7px 11px}
   header nav .nav-full,header nav .cta-full{display:none!important}
   header nav .nav-short,header nav .cta-short{display:inline!important}
 }
+
+/* Correção v11 (2026-12-22, ordem de Marcos): resgata a linguagem de PC de
+   computador que estava antes dos mapas — índices do menu abertos e letra
+   padrão — e deixa a configuração de celular só para o celular. Antes dos
+   mapas o menu de PC só abria acima de 900px; com a escala/zoom do PC dele a
+   janela cai abaixo disso e o site aplicava a linguagem de celular. Agora a
+   linguagem de PC vale a partir de 481px (tablet e PC) e também em qualquer
+   largura quando o aparelho tem mouse (hover + ponteiro fino), ou seja, é
+   computador. Celular de toque até 480px continua com a configuração de
+   celular. Mapas novos intactos. */
+@media (min-width:481px), (hover:hover) and (pointer:fine){
+  header .hbar{flex-wrap:wrap;justify-content:flex-start;column-gap:10px;row-gap:4px;padding:8px 20px;min-height:0}
+  header .brand{min-height:42px}
+  header .brand small{display:block}
+  header #prSearchBtn{margin-left:auto}
+  header .ask-btn{margin-left:0}
+  header .menu-btn{display:none!important}
+  header nav{position:static;display:flex!important;flex:1 1 100%;order:4;width:auto;margin:0;padding:2px 0 4px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px;background:transparent;border:0;box-shadow:none;max-height:none;overflow:visible}
+  header nav>a,header nav>.nav-item{width:auto}
+  header nav>a,header nav>.nav-item>button.nav-toggle{width:auto;font-size:.86rem;padding:6px 7px;min-height:34px;white-space:nowrap;text-align:center;justify-content:flex-start}
+  header nav a.books-link::after{content:none}
+  header nav a.donate-link,header nav a.cta{margin-top:0;font-size:.86rem}
+  header nav .nav-item{position:relative}
+  header nav .submenu{position:absolute;top:calc(100% + 10px);left:0;right:auto;min-width:324px;max-width:min(364px,92vw);max-height:calc(100dvh - 120px);overflow-y:auto;margin:0;padding:8px;box-shadow:0 22px 50px rgba(0,0,0,.28)}
+  header .search-btn .search-btn-label{display:inline}
+  .hero .inner{max-width:760px;margin-inline:auto;text-align:center}
+  .hero p.lead{margin-inline:auto}
+  .hero .searchbox{margin-inline:auto;text-align:left}
+  .hero .chips{justify-content:center}
+}
+@media (max-width:1100px){
+  header nav .nav-full,header nav .cta-full{display:none!important}
+  header nav .nav-short,header nav .cta-short{display:inline!important}
+}
