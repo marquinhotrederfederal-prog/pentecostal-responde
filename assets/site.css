@@ -2862,3 +2862,423 @@ header .search-btn,header .ask-btn{font-size:.80rem}
   main>section.block:not([id^="mapa"]):not([data-map-list]) .cats .cat b{font-size:.92rem}
   main>section.block:not([id^="mapa"]):not([data-map-list]) .empty b{font-size:.94rem}
 }
+
+
+/* Correção v30 (2026-12-22, ordem de Marcos — deixar o site igual a
+   um site profissional original, com duas mil visualizações por dia;
+   ainda admite mais um pouquinho no conteúdo de dentro): mais um
+   degrau pequeno abaixo (cerca de 4%) só no conteúdo das partes de
+   dentro, em todas as telas, sem ficar pequeno demais no celular de
+   toque. Menu alinhado numa reta intocado, cartões lado a lado
+   mantidos, capa centralizada com margens equilibradas, configuração
+   de celular só no celular de toque, mapas novos intactos. */
+@media (min-width:481px), (hover:hover) and (pointer:fine){
+  main>section.block:not([id^="mapa"]):not([data-map-list]){font-size:0.646rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) h1{font-size:clamp(0.798rem,2.074vw,1.094rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) h2{font-size:clamp(0.713rem,1.723vw,0.892rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) h3{font-size:0.697rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) h4{font-size:0.671rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) p{font-size:0.646rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) li{font-size:0.646rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) td{font-size:0.646rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) th{font-size:0.646rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .sec-head h1{font-size:clamp(0.832rem,2.12vw,1.12rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .art h1{font-size:clamp(0.832rem,2.12vw,1.12rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) #livrosTitle{font-size:clamp(0.832rem,2.12vw,1.12rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .sec-head h2{font-size:clamp(0.748rem,1.815vw,0.934rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .art h2{font-size:0.773rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pr-panel h2{font-size:clamp(0.798rem,1.991vw,0.951rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .stats-board h2{font-size:clamp(0.798rem,1.991vw,0.951rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-band h2{font-size:clamp(0.798rem,1.991vw,0.951rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-page-band h2{font-size:clamp(0.798rem,1.991vw,0.951rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .theme-banner h2{font-size:clamp(0.798rem,1.991vw,0.951rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .donate-head h2{font-size:clamp(0.798rem,1.991vw,0.951rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-title{font-size:clamp(0.798rem,1.991vw,0.951rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .curso-hero h3{font-size:clamp(0.798rem,1.991vw,0.951rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .st-hero h2{font-size:clamp(0.798rem,1.991vw,0.951rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .featured h3{font-size:clamp(0.748rem,1.769vw,0.96rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .week-card h3{font-size:clamp(0.748rem,1.769vw,0.96rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .live-screen h3{font-size:clamp(0.748rem,1.769vw,0.96rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .sermon-feature h3{font-size:clamp(0.748rem,1.769vw,0.96rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-theme h3{font-size:clamp(0.748rem,1.769vw,0.96rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .position-banner h3{font-size:clamp(0.748rem,1.769vw,0.96rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .contact h3{font-size:clamp(0.748rem,1.769vw,0.96rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .top-panel h2{font-size:clamp(0.748rem,1.769vw,0.96rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door h3{font-size:clamp(0.705rem,1.548vw,0.816rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door-big{font-size:clamp(1.12rem,3.097vw,1.604rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door-biglabel{font-size:0.62rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door p{font-size:0.611rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door .pb-door-meta{font-size:0.578rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door .pb-door-go{font-size:0.611rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-band .pb-tag{font-size:0.468rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-page-band .pb-tag{font-size:0.468rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-band p{font-size:0.629rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-page-band p{font-size:0.629rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-subhead{font-size:clamp(0.764rem,1.945vw,0.96rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .sermon-tools>h3{font-size:clamp(0.764rem,1.945vw,0.96rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-serie-head{font-size:0.807rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-qhead{font-size:0.807rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .theme-qhead{font-size:0.807rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .theo-head h3{font-size:0.807rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .miss-panel h3{font-size:0.807rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .hist-era h3{font-size:0.807rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .vs-card h3{font-size:0.807rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .fe-point h3{font-size:0.807rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .fe-closing h3{font-size:0.807rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .gal-block{font-size:0.807rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .curso-group{font-size:0.807rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .gal-folder-body h3{font-size:0.748rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .study-main h4{font-size:0.748rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .book-info h3{font-size:0.748rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pay-card h3{font-size:0.748rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .arm-hero h3{font-size:0.748rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .dic-letter h3{font-size:0.748rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .arm-letter h3{font-size:0.748rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-body h3{font-size:0.748rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .ts-part-head h3{font-size:0.748rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .prof-lang h3{font-size:0.748rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .card h3{font-size:0.688rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .rec h3{font-size:0.688rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .gal-card-body h4{font-size:0.688rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .study-link b{font-size:0.713rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .book-link .bl-title{font-size:0.713rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-link b{font-size:0.713rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .study-link.wide b{font-size:0.748rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .card p{font-size:0.611rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .rec p{font-size:0.611rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .study-link span{font-size:0.611rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .book-link .bl-desc{font-size:0.611rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .gal-card-body p{font-size:0.611rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .gal-folder-body p{font-size:0.611rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .study-book-text p{font-size:0.611rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .study-book-text ul{font-size:0.611rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .study-book-text ol{font-size:0.611rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .stat .num{font-size:clamp(0.968rem,2.387vw,1.316rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pr-panel-num .n{font-size:clamp(1.002rem,2.562vw,1.342rem)}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .q-num .q-n{font-size:clamp(1.257rem,3.539vw,1.835rem)}
+  .cats .cat b{font-size:0.68rem}
+  .cats .cat span{font-size:0.578rem}
+  .pillars .pillar b{font-size:0.713rem}
+  .pillars .pillar span{font-size:0.62rem}
+  .pr-panel-num .l{font-size:0.552rem}
+  .pr-search-head h2{font-size:0.94rem}
+  .pr-search-close{font-size:0.783rem}
+  .pr-search-form input{font-size:0.783rem}
+  .pr-search-form button{font-size:0.783rem}
+  .pr-search-status{font-size:0.719rem}
+  .pr-search-type{font-size:0.571rem}
+  .pr-search-title{font-size:0.783rem}
+  .pr-search-snippet{font-size:0.719rem}
+  .pr-search-empty{font-size:0.756rem}
+  form.askform label{font-size:0.737rem}
+  .field label{font-size:0.737rem}
+  form.askform .field input{font-size:0.756rem}
+  form.askform .field select{font-size:0.756rem}
+  form.askform .field textarea{font-size:0.756rem}
+  .field input{font-size:0.756rem}
+  .field select{font-size:0.756rem}
+  .field textarea{font-size:0.756rem}
+  .radio-row label{font-size:0.756rem}
+  .ask .verse .tag{font-size:0.627rem}
+  .ask .verse blockquote{font-size:0.894rem}
+  .ask .verse cite{font-size:0.756rem}
+  .ask-alert b{font-size:0.848rem}
+  .ask-alert p{font-size:0.737rem}
+  main .btn{font-size:0.774rem}
+  .ask-actions .btn{font-size:0.774rem}
+  .study-search input{font-size:0.756rem}
+  .theme-search input{font-size:0.756rem}
+  .hymn-search{font-size:0.756rem}
+  .bib-pick label{font-size:0.682rem}
+  .bib-pick select{font-size:0.783rem}
+  .bib-pick input{font-size:0.783rem}
+  .st-search input{font-size:0.848rem}
+  .st-search button{font-size:0.811rem}
+  .theme-ask b{font-size:0.783rem}
+  .theme-ask p{font-size:0.728rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .frases-home .arm-name{font-size:0.743rem}
+  .frases-home .arm-name{font-size:0.743rem}
+  .frases-home .arm-dates{font-size:0.636rem}
+  .frases-home .arm-letter h3{font-size:0.814rem}
+  .frases-autor .gal-text .frase-card{font-size:0.783rem}
+  .frases-autor .frase-autor{font-size:0.645rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .dic-item b{font-size:0.761rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .dic-cat{font-size:0.602rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .dic-resumo{font-size:0.636rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .dic-letters a{font-size:0.743rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .dic-letters span{font-size:0.743rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .arr{font-size:0.752rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .study-view-title{font-size:0.811rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .book-link .bl-author{font-size:0.636rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .go{font-size:0.636rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .bl-go{font-size:0.636rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .apo-jump-card .apo-jump-num{font-size:0.876rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .orig{font-size:0.848rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) dd{font-size:0.673rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) dt{font-size:0.673rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) blockquote{font-size:0.774rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .hub-tab{font-size:0.708rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-rverse .t{font-size:0.793rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-chapters button{font-size:0.708rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-books button{font-size:0.708rem}
+  .donate-tabs button{font-size:0.726rem}
+  .donate-amount{font-size:0.796rem}
+  .donate-amount-other{font-size:0.743rem}
+  .donate-step b{font-size:0.848rem}
+  .donate-step span{font-size:0.69rem}
+  footer{font-size:0.673rem}
+  footer b{font-size:0.752rem}
+  footer p{font-size:0.673rem}
+  footer li{font-size:0.673rem}
+  footer a{font-size:0.673rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .q-row .qtxt b{font-size:0.761rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .apo-jump-card b{font-size:0.774rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .apo-jump-card span{font-size:0.663rem}
+  .frases-autor .gal-figure figcaption{font-size:0.663rem}
+  .frases-autor .gal-origin{font-size:0.663rem}
+  .materia-num{font-size:0.903rem}
+  .materia-title{font-size:0.829rem}
+  .materia-tag{font-size:0.682rem}
+  .materia-open{font-size:0.663rem}
+  .materia-card[open] .materia-open::after{font-size:0.663rem}
+  .fbtn{font-size:0.719rem}
+  .scholar-group{font-size:0.876rem}
+  #apologetica .apo-block-head .scholar-group{font-size:0.903rem}
+  #apologetica .apo-subhead{font-size:0.829rem}
+  .apo-num{font-size:0.756rem}
+  .apo-desc{font-size:0.682rem}
+  .bio-body h3{font-size:0.811rem}
+  .theme-card b{font-size:0.848rem}
+  .theme-card span{font-size:0.682rem}
+  .theme-card p{font-size:0.682rem}
+  .empty b{font-size:0.848rem}
+  .plan-today .reading{font-size:0.848rem}
+  .plan-today label{font-size:0.737rem}
+  .plan-progress span{font-size:0.719rem}
+  .plan-day .r{font-size:0.737rem}
+  .plan-day .d{font-size:0.701rem}
+  .contact .mail a.addr{font-size:0.793rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-band blockquote{font-size:0.774rem}
+  .verse-item blockquote{font-size:0.774rem}
+  .st-stat b{font-size:1.152rem}
+  .st-stat b small{font-size:0.663rem}
+  .st-tabs button{font-size:0.719rem}
+  .theo-ini{font-size:0.829rem}
+  .theo-points li span{font-size:0.737rem}
+  .field-card b{font-size:0.811rem}
+  .field-card span{font-size:0.701rem}
+  .egw-card b{font-size:0.774rem}
+  .top-item b{font-size:0.774rem}
+  details.acc>summary .t{font-size:0.793rem}
+  .timeline article span{font-size:0.701rem}
+  .bib-num{font-size:0.756rem}
+  .bib-action{font-size:0.701rem}
+  .bib-vpill{font-size:0.701rem}
+  .buy-step span{font-size:0.719rem}
+  .buy-step .num{font-size:0.783rem}
+  .pay-card p{font-size:0.719rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .bio-card .bio-body h3{font-size:0.811rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .egw-grid .egw-card b{font-size:0.774rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .q-row .apo-desc{font-size:0.682rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .theme-ask b{font-size:0.783rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-page-band blockquote{font-size:0.774rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .verse blockquote{font-size:0.774rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .verse-item blockquote{font-size:0.774rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .ask-alert b{font-size:0.756rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .study-date b{font-size:0.968rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .theme-chips a{font-size:0.701rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-link .bib-theme{font-size:0.682rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .miss-step span{font-size:0.719rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .miss-step .num{font-size:0.783rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pay-card p{font-size:0.719rem}
+  #apologetica .apo-desc{font-size:0.682rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .ask .verse blockquote{font-size:0.848rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .books-grid .pay-card p{font-size:0.719rem}
+}
+@media (min-width:481px) and (max-width:900px), (hover:hover) and (pointer:fine) and (max-width:900px){
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-band .pb-tag{font-size:0.416rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-page-band .pb-tag{font-size:0.416rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-band h2{font-size:0.764rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-page-band h2{font-size:0.764rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-band p{font-size:0.587rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-page-band p{font-size:0.587rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .sec-head h1{font-size:0.816rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .art h1{font-size:0.816rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .sec-head h2{font-size:0.731rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door h3{font-size:0.671rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door-big{font-size:1.071rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door-biglabel{font-size:0.594rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door p{font-size:0.578rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door .pb-door-meta{font-size:0.552rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door .pb-door-go{font-size:0.578rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .card h3{font-size:0.662rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .card p{font-size:0.587rem}
+  .cards .card .tag{font-size:0.493rem}
+  .cards .card .go{font-size:0.578rem}
+  .cats .cat b{font-size:0.68rem}
+  .cats .cat span{font-size:0.578rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pr-panel-num .n{font-size:clamp(0.918rem,2.387vw,1.214rem)}
+  .pr-panel-num .l{font-size:0.552rem}
+  .pillars .pillar b{font-size:0.713rem}
+  .pillars .pillar span{font-size:0.62rem}
+  .pr-search-head h2{font-size:0.885rem}
+  .pr-search-form input{font-size:0.747rem}
+  .pr-search-form button{font-size:0.747rem}
+  form.askform label{font-size:0.709rem}
+  .field label{font-size:0.709rem}
+  form.askform .field input{font-size:0.728rem}
+  form.askform .field select{font-size:0.728rem}
+  form.askform .field textarea{font-size:0.728rem}
+  .field input{font-size:0.728rem}
+  .field select{font-size:0.728rem}
+  .field textarea{font-size:0.728rem}
+  main .btn{font-size:0.747rem}
+  .ask-actions .btn{font-size:0.747rem}
+}
+@media (max-width:480px){
+  main>section.block:not([id^="mapa"]):not([data-map-list]){font-size:0.737rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) h1{font-size:1.015rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .sec-head h1{font-size:1.015rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .art h1{font-size:1.015rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) #livrosTitle{font-size:1.015rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) h2{font-size:0.858rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .sec-head h2{font-size:0.858rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .art h2{font-size:0.858rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) h3{font-size:0.754rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) p{font-size:0.737rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) li{font-size:0.737rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-band h2{font-size:0.945rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-page-band h2{font-size:0.945rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-band p{font-size:0.684rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-page-band p{font-size:0.684rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-band .pb-tag{font-size:0.468rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-page-band .pb-tag{font-size:0.468rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door h3{font-size:0.806rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door-big{font-size:1.334rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door-biglabel{font-size:0.684rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door p{font-size:0.667rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door .pb-door-meta{font-size:0.615rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door .pb-door-go{font-size:0.659rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .card h3{font-size:0.737rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .gal-card-body h4{font-size:0.737rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .gal-folder-body h3{font-size:0.78rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .study-link b{font-size:0.78rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .book-link .bl-title{font-size:0.78rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .stat .num{font-size:1.188rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pr-panel-num .n{font-size:1.275rem}
+  .pr-search-head h2{font-size:0.922rem}
+  .pr-search-form input{font-size:0.876rem}
+  .pr-search-form button{font-size:0.811rem}
+  .pr-search-status{font-size:0.756rem}
+  .pr-search-title{font-size:0.829rem}
+  .pr-search-snippet{font-size:0.756rem}
+  form.askform label{font-size:0.811rem}
+  .field label{font-size:0.811rem}
+  form.askform .field input{font-size:0.876rem}
+  form.askform .field select{font-size:0.876rem}
+  form.askform .field textarea{font-size:0.876rem}
+  .field input{font-size:0.876rem}
+  .field select{font-size:0.876rem}
+  .field textarea{font-size:0.876rem}
+  .radio-row label{font-size:0.811rem}
+  .ask .verse blockquote{font-size:0.94rem}
+  .ask-alert p{font-size:0.793rem}
+  main .btn{font-size:0.829rem}
+  .ask-actions .btn{font-size:0.829rem}
+  .study-search input{font-size:0.876rem}
+  .theme-search input{font-size:0.876rem}
+  .hymn-search{font-size:0.876rem}
+  .bib-pick select{font-size:0.876rem}
+  .bib-pick input{font-size:0.876rem}
+  .st-search input{font-size:0.903rem}
+  .st-search button{font-size:0.829rem}
+  .theme-ask b{font-size:0.903rem}
+  .theme-ask p{font-size:0.793rem}
+  .frases-home .arm-name{font-size:0.831rem}
+  .frases-home .arm-dates{font-size:0.704rem}
+  .frases-autor .gal-text .frase-card{font-size:0.866rem}
+  .frases-autor .frase-autor{font-size:0.723rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .dic-item b{font-size:0.831rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .dic-resumo{font-size:0.704rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .dic-letters a{font-size:0.813rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .dic-letters span{font-size:0.813rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .arr{font-size:0.813rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .study-view-title{font-size:0.876rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .book-link .bl-author{font-size:0.704rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .book-link .bl-desc{font-size:0.704rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .go{font-size:0.704rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .bl-go{font-size:0.704rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .apo-jump-card .apo-jump-num{font-size:0.968rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .orig{font-size:0.948rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) dd{font-size:0.768rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) dt{font-size:0.768rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) blockquote{font-size:0.829rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .hub-tab{font-size:0.768rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-rverse .t{font-size:0.885rem}
+  .donate-tabs button{font-size:0.795rem}
+  .donate-amount{font-size:0.858rem}
+  .donate-step b{font-size:0.948rem}
+  .donate-step span{font-size:0.758rem}
+  footer{font-size:0.741rem}
+  footer b{font-size:0.813rem}
+  footer p{font-size:0.741rem}
+  footer li{font-size:0.741rem}
+  footer a{font-size:0.741rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .q-row .qtxt b{font-size:0.831rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .apo-jump-card b{font-size:0.849rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) button.donate-amount{font-size:0.858rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-reader button{font-size:0.768rem}
+  .materia-num{font-size:0.922rem}
+  .materia-title{font-size:0.876rem}
+  .materia-tag{font-size:0.737rem}
+  .fbtn{font-size:0.756rem}
+  .scholar-group{font-size:0.903rem}
+  #apologetica .apo-block-head .scholar-group{font-size:0.922rem}
+  #apologetica .apo-subhead{font-size:0.866rem}
+  .bio-body h3{font-size:0.848rem}
+  .theme-card b{font-size:0.876rem}
+  .plan-today .reading{font-size:0.876rem}
+  .plan-day .r{font-size:0.774rem}
+  .contact .mail a.addr{font-size:0.829rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-band blockquote{font-size:0.829rem}
+  .verse-item blockquote{font-size:0.829rem}
+  .st-stat b{font-size:1.244rem}
+  .theo-ini{font-size:0.876rem}
+  .theo-points li span{font-size:0.793rem}
+  .field-card b{font-size:0.848rem}
+  .egw-card b{font-size:0.811rem}
+  .top-item b{font-size:0.811rem}
+  details.acc>summary .t{font-size:0.829rem}
+  .timeline article span{font-size:0.756rem}
+  .bib-action{font-size:0.756rem}
+  .bib-vpill{font-size:0.756rem}
+  .buy-step span{font-size:0.774rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .bio-card .bio-body h3{font-size:0.848rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .egw-grid .egw-card b{font-size:0.811rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-page-band blockquote{font-size:0.829rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .verse blockquote{font-size:0.829rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .verse-item blockquote{font-size:0.829rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .study-date b{font-size:1.06rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .theme-chips a{font-size:0.756rem}
+  #apologetica .apo-desc{font-size:0.737rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .ask .verse blockquote{font-size:0.903rem}
+}
+
+
+
+@media (min-width:481px), (hover:hover) and (pointer:fine){
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .armor-card h4,
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .scholar-card h4,
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .compare-row h4,
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .study-main h4,
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .prof-lang-card h4{font-size:0.826rem}
+}
+@media (max-width:480px){
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .armor-card h4,
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .scholar-card h4,
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .compare-row h4,
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .study-main h4,
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .prof-lang-card h4{font-size:0.902rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .cats .cat b{font-size:0.883rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .empty b{font-size:0.902rem}
+}
