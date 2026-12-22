@@ -117,3 +117,26 @@ form.askform input,form.askform select,form.askform textarea{max-width:100%}
 .frases-autor .gal-text .frase-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:0 0 16px;box-shadow:0 4px 16px rgba(18,41,75,.06);font-family:"Bitter",Georgia,serif;font-size:1.22rem;line-height:1.55}
 .frases-autor .frase-autor{display:block;margin-top:14px;font-family:"Public Sans",system-ui,sans-serif;font-size:.92rem;font-weight:800;letter-spacing:.02em;color:var(--gold)}
 @media(max-width:760px){.frases-home .arm-index{grid-template-columns:1fr}.frases-autor .gal-text .frase-card{padding:18px;font-size:1.12rem}}
+
+/* Padronização de letras 2026-12-22 (ordem de Marcos): tamanho padrão em todas as páginas,
+   celular, tablet e PC. A capa inicial continua centralizada, sem crescer enorme na tela grande.
+   Mapas mantidos como estão. */
+html{font-size:16px}
+body{font-size:1rem}
+@media (min-width:1024px){
+  .brand b{font-size:1.05rem}
+  .brand small{font-size:.74rem}
+  header .search-btn{font-size:.95rem}
+  header nav>a,header nav>.nav-item>button.nav-toggle{font-size:.95rem}
+  .hero .badge{font-size:.8rem}
+  .hero h1{font-size:clamp(2.1rem,2.6vw,2.65rem);line-height:1.18}
+  .hero p.lead{font-size:1.08rem;line-height:1.55;max-width:680px}
+  .hero .searchbox{max-width:720px}
+  .hero .searchbox input{font-size:1.05rem;min-height:52px}
+  .hero .searchbox button{font-size:1.02rem;min-height:52px}
+  .hero .chips span,.hero .chip{font-size:.92rem}
+  .hero .fe-hero-link{font-size:1rem;max-width:760px}
+  .hero .inner{max-width:860px}
+}
+.frases-home .sec-head h1,.frases-autor .sec-head h1{font-size:clamp(1.9rem,4vw,2.6rem)}
+.pr-panel-num .n{font-size:clamp(2rem,4vw,2.6rem)}
