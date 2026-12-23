@@ -6035,3 +6035,57 @@ header .search-btn,header .ask-btn{font-size:.80rem}
   body.area-letras-menores main>section.block .apo-pager-link b{font-size:0.795rem}
   body.area-letras-menores main>section.block .apo-pager-link span{font-size:0.679rem}
 }
+
+/* Correção v38 (2026-12-23, ordem de Marcos — olhada geral e
+   letra grande no padrão profissional fechado na v37): só os
+   elementos que escaparam do padrão nas páginas novas e na
+   frente — cartões Artigo/Estudo da inicial, faixa "você está
+   aqui", caixas de dados e legenda de Salmos, referência das
+   perguntas, anterior/próximo, botão de menu e busca. Conteúdo,
+   menus, cartões e mapas no padrão da v37, sem encolher mais. */
+@media (min-width:481px), (hover:hover) and (pointer:fine){
+  .destaque-hoje{padding:13px 15px}
+  .destaque-rotulo{font-size:.66rem}
+  .destaque-hoje b{font-size:.92rem;line-height:1.28}
+  .destaque-tema{font-size:.84rem}
+  .destaque-livro{font-size:.84rem}
+  .destaque-ref{font-size:.74rem}
+  .destaque-versiculo{font-size:.76rem;line-height:1.45}
+  .destaque-ref-final{font-size:.68rem}
+  .pagebar{font-size:.66rem}
+  .pagebar .here{font-size:.66rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-meta span{font-size:.60rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-meta b{font-size:.74rem;line-height:1.3}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) figcaption{font-size:.66rem;line-height:1.4}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .q-row .qtxt>span{font-size:.62rem;line-height:1.45}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .count{font-size:.62rem}
+  main>section.block .apo-pager-link b{font-size:.68rem}
+  main>section.block .apo-pager-link span{font-size:.58rem}
+  header .menu-btn{font-size:.72rem}
+  .pr-search-title{font-size:.78rem}
+  .pr-search-snippet{font-size:.70rem}
+  .pr-search-type{font-size:.62rem}
+}
+@media (max-width:480px){
+  .destaque-hoje{padding:13px 15px}
+  .destaque-rotulo{font-size:.66rem}
+  .destaque-hoje b{font-size:.88rem;line-height:1.28}
+  .destaque-tema{font-size:.82rem}
+  .destaque-livro{font-size:.82rem}
+  .destaque-ref{font-size:.72rem}
+  .destaque-versiculo{font-size:.74rem;line-height:1.45}
+  .destaque-ref-final{font-size:.66rem}
+  .pagebar{font-size:.70rem}
+  .pagebar .here{font-size:.70rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-meta span{font-size:.64rem}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-meta b{font-size:.80rem;line-height:1.3}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) figcaption{font-size:.72rem;line-height:1.4}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .q-row .qtxt>span{font-size:.68rem;line-height:1.45}
+  main>section.block:not([id^="mapa"]):not([data-map-list]) .count{font-size:.68rem}
+  main>section.block .apo-pager-link b{font-size:.76rem}
+  main>section.block .apo-pager-link span{font-size:.64rem}
+  header .menu-btn{font-size:.76rem}
+  .pr-search-title{font-size:.82rem}
+  .pr-search-snippet{font-size:.76rem}
+  .pr-search-type{font-size:.66rem}
+}
