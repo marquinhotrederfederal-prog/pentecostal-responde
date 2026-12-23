@@ -140,7 +140,9 @@ main>section.block.natal-pergaminho:not([id^="mapa"]):not([data-map-list]) .sec-
 .estudo-texto{background:transparent;color:#17233b;border-radius:14px;padding:22px;margin-bottom:24px}
 </style><style>
 /* PROTÓTIPO v2: só pergaminho igual ao Artigo — sem logo/pombinha, sem branco */
-.estudo-palavra{background:linear-gradient(180deg,#d8b25e 0,#e8c87e 46px,#f0d695 140px,#eccd84 55%,#e9c87c calc(100% - 140px),#e0ba68 calc(100% - 46px),#cfa14e 100%)!important;border:0;box-shadow:none;color:#33240f!important;padding-top:clamp(30px,4.5vw,52px)!important;overflow:visible!important}
+/* pergaminho do Artigo do Dia (mais branco) — sem o amarelo escuro por cima */
+.estudo-palavra{color:#33240f!important;overflow:visible!important}
+.estudo-palavra:before{display:none!important}
 .estudo-hero{min-height:0!important;padding:6px 18px 10px!important;justify-content:flex-start!important}
 .estudo-texto{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:10px 22px 6px!important;color:#38290f!important}
 .estudo-palavra h1,.estudo-palavra h3{color:#3d2708!important;text-shadow:0 1px 0 rgba(255,248,225,.7)}
