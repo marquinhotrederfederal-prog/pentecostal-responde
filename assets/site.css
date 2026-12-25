@@ -6312,3 +6312,12 @@ body.home .pr-panel-visitantes .l{color:#fff !important;font-weight:800;margin-t
    os outros quatro piscando igual ao 5,5 mil. So homepage. */
 body.home .pr-panel-num .n{text-shadow:0 0 18px rgba(227,179,65,.55);animation:visitantes-numero-flash 1.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){body.home .pr-panel-num .n{animation:none}}
+
+/* Flash Artigo/Estudo igual ao painel (2026-12-25, ordem de Marcos):
+   cartoes do Artigo do Dia e Estudo da Palavra piscando no mesmo padrao
+   dos cinco numeros — brilho dourado pulsando, ciclo de 1,6s. So homepage. */
+body.home .destaque-hoje{animation:destaque-flash 1.6s ease-in-out infinite}
+body.home .destaque-hoje b,body.home .destaque-livro{animation:destaque-texto-flash 1.6s ease-in-out infinite}
+@keyframes destaque-flash{0%,100%{box-shadow:0 0 0 0 rgba(227,179,65,.75);filter:brightness(1)}50%{box-shadow:0 0 0 10px rgba(227,179,65,0),0 0 34px rgba(227,179,65,.75);filter:brightness(1.14)}}
+@keyframes destaque-texto-flash{0%,100%{text-shadow:0 0 10px rgba(227,179,65,.30)}50%{text-shadow:0 0 24px rgba(227,179,65,.90)}}
+@media (prefers-reduced-motion:reduce){body.home .destaque-hoje,body.home .destaque-hoje b,body.home .destaque-livro{animation:none}}
