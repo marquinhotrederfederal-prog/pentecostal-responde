@@ -6307,3 +6307,8 @@ body.home .pr-panel-visitantes .n{display:block;background:none;color:var(--gold
 body.home .pr-panel-visitantes .l{color:#fff !important;font-weight:800;margin-top:6px}
 @keyframes visitantes-numero-flash{0%,100%{transform:scale(1);filter:brightness(1);text-shadow:0 0 10px rgba(227,179,65,.35)}50%{transform:scale(1.07);filter:brightness(1.25);text-shadow:0 0 26px rgba(227,179,65,.95)}}
 @media (prefers-reduced-motion:reduce){body.home .pr-panel-visitantes .n{animation:none}}
+
+/* Flash em todos os cinco numeros do painel (2026-12-25, ordem de Marcos):
+   os outros quatro piscando igual ao 5,5 mil. So homepage. */
+body.home .pr-panel-num .n{text-shadow:0 0 18px rgba(227,179,65,.55);animation:visitantes-numero-flash 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){body.home .pr-panel-num .n{animation:none}}
