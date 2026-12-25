@@ -6111,3 +6111,45 @@ html body main>section.block.natal-pergaminho:not([id^="mapa"]):not([data-map-li
 html body main>section.block.natal-pergaminho:not([id^="mapa"]):not([data-map-list]) blockquote{
   font-size:18px;line-height:1.7;
 }
+
+/* Letra de leitura 18px em todos os estudos do site (ordem de Marcos 2026-12-25):
+   mesmo padrao aprovado no Artigo e no Estudo. So texto de leitura dentro do
+   conteudo; menus (header), cartoes e mapas protegidos abaixo. */
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) p,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) li,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) blockquote,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) td{
+  font-size:18px;line-height:1.7;
+}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .sec-head h1,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .art h1,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list])>h1{
+  font-size:clamp(1.45rem,3vw,1.95rem);line-height:1.22;
+}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) h2{font-size:1.35rem;line-height:1.3}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) h3{font-size:1.15rem;line-height:1.35}
+/* Cartoes, grades e listas de navegacao: letra legivel sem quebrar o desenho */
+html body:not(.home) main>section.block .card p,html body:not(.home) main>section.block .card li,
+html body:not(.home) main>section.block .hub p,html body:not(.home) main>section.block .pay-card p,
+html body:not(.home) main>section.block .gal-card p,html body:not(.home) main>section.block .gal-folder p,
+html body:not(.home) main>section.block .theme-card p,html body:not(.home) main>section.block .pb-door p,
+html body:not(.home) main>section.block .pb-band p,html body:not(.home) main>section.block .pb-page-band p,
+html body:not(.home) main>section.block .q-row p,html body:not(.home) main>section.block .rec p,
+html body:not(.home) main>section.block .study-book-text p,html body:not(.home) main>section.block .apo-card p{
+  font-size:14px;line-height:1.5;
+}
+html body:not(.home) main>section.block .card h2,html body:not(.home) main>section.block .card h3,
+html body:not(.home) main>section.block .hub h2,html body:not(.home) main>section.block .hub h3,
+html body:not(.home) main>section.block .pay-card h2,html body:not(.home) main>section.block .pay-card h3,
+html body:not(.home) main>section.block .gal-card h2,html body:not(.home) main>section.block .gal-card h3,
+html body:not(.home) main>section.block .theme-card h2,html body:not(.home) main>section.block .theme-card h3,
+html body:not(.home) main>section.block .pb-door h2,html body:not(.home) main>section.block .pb-band h2,
+html body:not(.home) main>section.block .pb-page-band h2{
+  font-size:1rem;line-height:1.35;
+}
+@media (max-width:600px){
+  html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .sec-head h1,
+  html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .art h1{
+    font-size:clamp(1.35rem,6vw,1.65rem);
+  }
+}
