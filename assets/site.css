@@ -6089,3 +6089,8 @@ header .search-btn,header .ask-btn{font-size:.80rem}
   .pr-search-snippet{font-size:.76rem}
   .pr-search-type{font-size:.66rem}
 }
+
+/* Homepage largura total aprovada por Marcos 2026-12-25: parte de baixo justificada com o topo, sem branco dos lados no monitor largo; respiro lateral fino. Só homepage (body.home), páginas internas mantêm leitura. */
+@media (min-width:1024px){
+  body.home header .wrap,body.home .hero .wrap,body.home .pillars .wrap,body.home .pillars+main.wrap{max-width:none;padding-inline:clamp(20px,2vw,44px)}
+}
