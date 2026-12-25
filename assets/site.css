@@ -6153,3 +6153,21 @@ html body:not(.home) main>section.block .pb-page-band h2{
     font-size:clamp(1.35rem,6vw,1.65rem);
   }
 }
+
+/* Homepage v10 aprovada por Marcos 2026-12-25: foto original uma pomba/uma Biblia cobrindo a frente, sem branco e sem barra azul do meio; painel e cartoes transparentes; fogo/fundamento vermelho do Buscar/Doar, e branco; tres frases embaixo. So body.home. */
+body.home{background:linear-gradient(180deg,rgba(5,10,25,.18),rgba(5,10,25,.42) 52%,rgba(4,8,20,.92) 82%,#040814),url(img/og-bd8b0df46fa7.webp) top center/100% auto no-repeat,#040814;color:#fff}
+body.home .hero{background:transparent}
+body.home .hero img.bg{display:none}
+body.home .hero .veil{background:linear-gradient(180deg,rgba(4,8,20,.08),rgba(4,8,20,.30))}
+body.home .hero h1 em{font-style:normal}
+body.home .hero h1 .fogo,body.home .hero h1 .fundamento{color:var(--flame);text-shadow:0 2px 10px rgba(0,0,0,.55)}
+body.home .hero h1 .e-branco{color:#fff}
+body.home .destaque-hoje{background:rgba(8,20,45,.38);backdrop-filter:blur(2px);border:1px solid rgba(227,179,65,.85)}
+body.home main.wrap{max-width:none;padding-inline:clamp(16px,2vw,44px)}
+body.home .pr-panel{background:rgba(8,20,45,.42);backdrop-filter:blur(2px);border:1px solid rgba(227,179,65,.85);padding:18px clamp(16px,3vw,44px);margin-top:clamp(18px,4vw,54px)}
+body.home .pr-panel-invite,body.home .pr-panel-action{display:none}
+body.home .pillars{background:linear-gradient(180deg,rgba(4,8,20,.55),rgba(4,8,20,.96));border:0}
+body.home .pillars .wrap{max-width:none;padding-inline:clamp(20px,3vw,64px)}
+body.home .pillar b{color:var(--gold-bright)}
+body.home .pillar span{color:#eef3ff}
+body.home footer{background:rgba(4,8,20,.96)}
