@@ -6094,3 +6094,13 @@ header .search-btn,header .ask-btn{font-size:.80rem}
 @media (min-width:1024px){
   body.home header .wrap,body.home .hero .wrap,body.home .pillars .wrap,body.home .pillars+main.wrap{max-width:none;padding-inline:clamp(20px,2vw,44px)}
 }
+
+/* Artigo do Dia e Estudo da Palavra: só título menor proporcional (ordem de Marcos 2026-12-25). Texto do corpo normal, como revertido. */
+html body main>section.block.natal-pergaminho:not([id^="mapa"]):not([data-map-list]) .sec-head h1{
+  font-size:clamp(1.45rem,3vw,1.95rem);line-height:1.22;max-width:34ch;
+}
+@media (max-width:600px){
+  html body main>section.block.natal-pergaminho:not([id^="mapa"]):not([data-map-list]) .sec-head h1{
+    font-size:clamp(1.35rem,6vw,1.65rem);
+  }
+}
