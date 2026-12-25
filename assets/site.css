@@ -6258,3 +6258,14 @@ header nav .submenu-group{font-size:.82rem;margin:10px 8px 2px;padding:10px 10px
 @media (min-width:901px) and (max-width:1280px){
   header #mainNav>a,header #mainNav .nav-toggle{padding-inline:3px;font-size:.82rem}
 }
+
+/* Abas e botoezinhos maiores (ordem de Marcos 2026-12-25, prototipo
+   Teologos aprovado): hub-tab de Teologos e das outras pastas com o
+   mesmo componente, mais filtros/chips do mesmo tipo. */
+.hub-tabs{gap:12px}
+main .hub-tab{font-size:1.18rem !important;padding:14px 28px;min-height:58px;line-height:1.25}
+main .fbtn,main .month-tab,main .bib-vpill{font-size:1.05rem !important;padding:11px 20px;min-height:50px;line-height:1.25}
+@media (max-width:760px){
+  main .hub-tab{font-size:1.05rem !important;padding:12px 20px;min-height:52px}
+  main .fbtn,main .month-tab,main .bib-vpill{font-size:1rem !important;padding:10px 16px;min-height:46px}
+}
