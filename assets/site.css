@@ -6299,3 +6299,11 @@ body.home .pr-panel-visitantes .n{display:inline-block;background:#bc3f0e;color:
 body.home .pr-panel-visitantes .l{color:#fff !important;font-weight:800;margin-top:14px}
 @media (max-width:760px){body.home .pr-panel-visitantes .n{font-size:.85rem !important;padding:8px 12px}}
 @media (prefers-reduced-motion:reduce){body.home .pr-panel-visitantes .n{animation:none}}
+
+/* Visitantes no padrao dos outros quatro numeros (2026-12-25, ordem de Marcos):
+   5,5 mil no mesmo tamanho/fonte/cor dos demais, mantendo o flash piscando. */
+body.home .pr-panel-visitantes{display:block;background:none;border:0;border-radius:14px;padding:6px 4px;box-shadow:none;animation:none}
+body.home .pr-panel-visitantes .n{display:block;background:none;color:var(--gold-bright) !important;font-family:"Bitter",Georgia,serif;font-weight:800;font-size:clamp(2.6rem,1.9rem + 2.6vw,4.6rem) !important;letter-spacing:normal;line-height:1.05;padding:0;border:0;border-radius:0;box-shadow:none;text-shadow:0 0 18px rgba(227,179,65,.55);animation:visitantes-numero-flash 1.6s ease-in-out infinite}
+body.home .pr-panel-visitantes .l{color:#fff !important;font-weight:800;margin-top:6px}
+@keyframes visitantes-numero-flash{0%,100%{transform:scale(1);filter:brightness(1);text-shadow:0 0 10px rgba(227,179,65,.35)}50%{transform:scale(1.07);filter:brightness(1.25);text-shadow:0 0 26px rgba(227,179,65,.95)}}
+@media (prefers-reduced-motion:reduce){body.home .pr-panel-visitantes .n{animation:none}}
