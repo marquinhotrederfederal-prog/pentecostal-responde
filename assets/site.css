@@ -6095,17 +6095,17 @@ header .search-btn,header .ask-btn{font-size:.80rem}
   body.home header .wrap,body.home .hero .wrap,body.home .pillars .wrap,body.home .pillars+main.wrap{max-width:none;padding-inline:clamp(20px,2vw,44px)}
 }
 
-/* Artigo do Dia e Estudo da Palavra: fonte 18 aprovada por Marcos 2026-12-25.
-   Escopo só pergaminho (natal-pergaminho): texto 18px, entrelinha confortável.
+/* Artigo do Dia e Estudo da Palavra: ajuste de Marcos 2026-12-25 — título menor proporcional, corpo 20px.
+   Escopo só pergaminho (natal-pergaminho): texto 20px, entrelinha confortável.
    O restante do site mantém o padrão profissional. */
 main>section.block.natal-pergaminho p,
 main>section.block.natal-pergaminho li,
 main>section.block.natal-pergaminho blockquote{
-  font-size:18px;line-height:1.7;
+  font-size:20px;line-height:1.72;
 }
 main>section.block.natal-pergaminho .cards .card p,
 main>section.block.natal-pergaminho .cards .card li{
-  font-size:16px;line-height:1.55;
+  font-size:17px;line-height:1.6;
 }
 main>section.block.natal-pergaminho h2:not(.sec-head h2){
   font-size:26px;line-height:1.3;
@@ -6122,14 +6122,14 @@ main>section.block.natal-pergaminho p.estudo-rotulo{
 main>section.block.natal-pergaminho p.estudo-frase{
   font-size:24px;line-height:1.35;
 }
-main>section.block.natal-pergaminho.estudo-palavra h1{
-  font-size:clamp(28px,4.5vw,40px);line-height:1.2;
+main>section.block.natal-pergaminho h1{
+  font-size:clamp(26px,3.2vw,34px);line-height:1.22;
 }
 @media (max-width:600px){
   main>section.block.natal-pergaminho p,
   main>section.block.natal-pergaminho li,
   main>section.block.natal-pergaminho blockquote{
-    font-size:18px;line-height:1.65;
+    font-size:20px;line-height:1.68;
   }
   main>section.block.natal-pergaminho h2:not(.sec-head h2){font-size:23px}
   main>section.block.natal-pergaminho h3{font-size:20px}
