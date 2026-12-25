@@ -6104,3 +6104,10 @@ html body main>section.block.natal-pergaminho:not([id^="mapa"]):not([data-map-li
     font-size:clamp(1.35rem,6vw,1.65rem);
   }
 }
+
+/* Artigo do Dia e Estudo da Palavra: corpo 18px, título reduzido mantido (ordem de Marcos 2026-12-25). Só texto do pergaminho. */
+html body main>section.block.natal-pergaminho:not([id^="mapa"]):not([data-map-list]) p,
+html body main>section.block.natal-pergaminho:not([id^="mapa"]):not([data-map-list]) li,
+html body main>section.block.natal-pergaminho:not([id^="mapa"]):not([data-map-list]) blockquote{
+  font-size:18px;line-height:1.7;
+}
