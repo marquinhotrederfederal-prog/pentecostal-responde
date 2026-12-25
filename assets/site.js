@@ -472,10 +472,22 @@ Array.prototype.forEach.call(document.querySelectorAll("section.block .map-figur
   function diaSP(){return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo"}).format(new Date());}
   function pegar(chave){return fetch(API+"/get/"+NS+"/"+chave,{cache:"no-store"}).then(function(r){return r.ok?r.json():{value:0};}).then(function(d){return d.value||0;}).catch(function(){return null;});}
   function somar(chave){return fetch(API+"/hit/"+NS+"/"+chave,{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){return d.value||0;}).catch(function(){return null;});}
+  var hojeAtual=null,hojeTimer=null;
+  function mostrarHoje(h,hoje){
+    /* Soma visivel: sobe de 1 em 1 ate o numero novo (5.513, 5.514, 5.515...) */
+    if(hojeAtual===null||hoje<hojeAtual||hoje-hojeAtual>60){hojeAtual=hoje;h.textContent=fmt(hoje);return;}
+    if(hoje===hojeAtual){h.textContent=fmt(hoje);return;}
+    if(hojeTimer)clearInterval(hojeTimer);
+    hojeTimer=setInterval(function(){
+      hojeAtual++;
+      h.textContent=fmt(hojeAtual);
+      if(hojeAtual>=hoje){clearInterval(hojeTimer);hojeTimer=null;}
+    },140);
+  }
   function mostrar(online,hoje){
     var o=document.getElementById("contadorOnline"),h=document.getElementById("contadorHoje");
     if(o&&online!==null)o.textContent=fmt(online);
-    if(h&&hoje!==null)h.textContent=fmt(hoje);
+    if(h&&hoje!==null)mostrarHoje(h,hoje);
   }
   function atualizar(){
     if(document.hidden)return;
@@ -497,5 +509,5 @@ Array.prototype.forEach.call(document.querySelectorAll("section.block .map-figur
       mostrar(online||null,hoje);
     });
   }
-  atualizar();setInterval(atualizar,15000);
+  atualizar();setInterval(atualizar,5000);
 })();
