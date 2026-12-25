@@ -464,6 +464,10 @@ Array.prototype.forEach.call(document.querySelectorAll("section.block .map-figur
    guardar nome nem IP nosso; robos sem JavaScript nao contam. */
 (function(){
   var NS="pentecostalresponde-7f3a9c", API="https://abacus.jasoncameron.dev";
+  /* Base de 25/12/2026: 5.513 visitantes unicos das ultimas 24h (Cloudflare,
+     print de Marcos) aproveitados como base de "visitantes hoje"; os novos
+     acessos somam por cima. Nos dias seguintes a contagem comeca do zero. */
+  var BASE_HOJE={"2026-12-25":5513};
   function fmt(n){return n.toLocaleString("pt-BR");}
   function diaSP(){return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo"}).format(new Date());}
   function pegar(chave){return fetch(API+"/get/"+NS+"/"+chave,{cache:"no-store"}).then(function(r){return r.ok?r.json():{value:0};}).then(function(d){return d.value||0;}).catch(function(){return null;});}
@@ -489,7 +493,8 @@ Array.prototype.forEach.call(document.querySelectorAll("section.block .map-figur
       jaHoje?pegar(chaveHoje):somar(chaveHoje)
     ]).then(function(v){
       var online=Math.max(v[0]||0,v[1]||0);
-      mostrar(online||null,v[2]);
+      var hoje=v[2]===null?null:v[2]+(BASE_HOJE[diaSP()]||0);
+      mostrar(online||null,hoje);
     });
   }
   atualizar();setInterval(atualizar,15000);
