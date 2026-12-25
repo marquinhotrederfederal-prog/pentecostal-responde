@@ -6247,3 +6247,14 @@ header nav .submenu-group{font-size:.82rem;margin:10px 8px 2px;padding:10px 10px
   header nav .submenu a span{font-size:1rem}
   header nav .submenu a.sub b{font-size:1.17rem}
 }
+
+/* Menu Dicionario entre Biblia e Pedagogia (ordem de Marcos 2026-12-25,
+   prototipo v2 aprovado): aperta o espacamento do menu de cima para o
+   item novo caber sem o Doar sobrepor Ciencia. */
+@media (min-width:901px){
+  header #mainNav{gap:1px}
+  header #mainNav>a,header #mainNav .nav-toggle{padding-inline:5px}
+}
+@media (min-width:901px) and (max-width:1280px){
+  header #mainNav>a,header #mainNav .nav-toggle{padding-inline:3px;font-size:.82rem}
+}
