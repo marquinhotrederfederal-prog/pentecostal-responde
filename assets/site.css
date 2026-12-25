@@ -6171,3 +6171,54 @@ body.home .pillars .wrap{max-width:none;padding-inline:clamp(20px,3vw,64px)}
 body.home .pillar b{color:var(--gold-bright)}
 body.home .pillar span{color:#eef3ff}
 body.home footer{background:rgba(4,8,20,.96)}
+
+/* Homepage v11 aprovada por Marcos 2026-12-25: tudo maior e ajustado (titulo, busca, Artigo/Estudo, numeros, tres frases); Doar sem ficar em cima de Pedagogia/Ciencia; fogo e fundamento na linha de baixo. So body.home. */
+body.home header .wrap{max-width:none}
+body.home .hbar{flex-wrap:wrap;column-gap:12px}
+body.home .brand .mark{width:44px;height:44px;flex-basis:44px}
+body.home .brand b{font-size:1.28rem}
+body.home .brand small{font-size:.78rem}
+body.home header nav{flex-wrap:wrap;row-gap:2px}
+body.home header nav a,body.home header nav button.nav-toggle{font-size:1rem;padding:9px 8px;white-space:nowrap}
+body.home header nav a.donate-link{position:static;flex:0 0 auto;margin-left:6px;padding-inline:16px}
+@media (max-width:1500px){body.home header nav{flex-basis:100%;margin-left:0;justify-content:flex-start}}
+body.home .hero .wrap{max-width:none}
+body.home .hero .inner{max-width:min(1500px,96vw);margin-inline:auto;text-align:center;padding-block:clamp(18px,2.5vw,40px)}
+body.home .hero .badge{font-size:clamp(.95rem,.8rem + .35vw,1.2rem);padding:.6em 1.2em}
+body.home .hero h1{font-size:clamp(2.5rem,4.6vw,5.1rem);line-height:1.08;margin:.32em auto .28em;max-width:1450px}
+body.home .hero h1 em{display:block}
+body.home .hero .lead{font-size:clamp(1.15rem,1rem + .55vw,1.5rem);line-height:1.5;max-width:1150px;margin-inline:auto}
+body.home .searchbox{max-width:min(1120px,94vw);margin:22px auto 0;border-radius:999px;padding:7px}
+body.home .searchbox input{font-size:clamp(1.1rem,1rem + .4vw,1.4rem);min-height:62px;padding:.55em .9em}
+body.home .searchbox button{font-size:clamp(1.1rem,1rem + .4vw,1.4rem);min-height:62px;padding-inline:1.5em;border-radius:999px;background:var(--flame)}
+body.home .chips{justify-content:center;margin-top:16px;gap:10px}
+body.home .chips span,body.home .hero .chip{font-size:clamp(.98rem,.9rem + .3vw,1.15rem)}
+body.home .hero .chip{padding:.55em 1.05em;min-height:2.7em}
+body.home .destaques-hoje{max-width:min(1500px,96vw);gap:26px;margin:28px auto 6px}
+body.home .destaque-hoje{padding:26px 30px;border-radius:20px}
+body.home .destaque-rotulo{font-size:clamp(.85rem,.78rem + .3vw,1.02rem)}
+body.home .destaque-hoje b{font-size:clamp(1.25rem,1.1rem + .55vw,1.6rem);line-height:1.25}
+body.home .destaque-livro{font-size:clamp(1.25rem,1.08rem + .65vw,1.7rem);line-height:1.32}
+body.home .destaque-versiculo{font-size:clamp(1.02rem,.95rem + .35vw,1.25rem);line-height:1.5}
+body.home .destaque-ref-final{font-size:clamp(.95rem,.88rem + .3vw,1.12rem)}
+body.home .pr-panel{padding:26px clamp(18px,3vw,48px)}
+body.home .pr-panel h2{font-size:clamp(1.9rem,1.5rem + 1.4vw,3rem)}
+body.home .pr-panel-grid{gap:20px 18px;margin-top:22px}
+body.home .pr-panel-num .n{font-size:clamp(2.6rem,1.9rem + 2.6vw,4.6rem)}
+body.home .pr-panel-num .l{font-size:clamp(1rem,.92rem + .35vw,1.22rem)}
+body.home .pillars .pillar{padding:22px 26px}
+body.home .pillars .pillar b{font-size:clamp(1.45rem,1.2rem + .9vw,2.15rem);line-height:1.2}
+body.home .pillars .pillar span{font-size:clamp(1.02rem,.95rem + .35vw,1.25rem);line-height:1.5}
+@media (max-width:760px){
+  body.home .brand b{font-size:1.05rem}
+  body.home .hero h1{font-size:clamp(2rem,9vw,2.7rem)}
+  body.home .destaques-hoje{grid-template-columns:1fr;gap:16px}
+  body.home .destaque-hoje{padding:20px}
+  body.home .pr-panel-grid{grid-template-columns:1fr 1fr}
+  body.home .pillars .wrap{grid-template-columns:1fr}
+  body.home .pillars .pillar{padding:16px 4px}
+}
+body.home .pr-panel h2{font-size:clamp(1.9rem,1.5rem + 1.4vw,3rem) !important}
+body.home .pr-panel-num .n{font-size:clamp(2.6rem,1.9rem + 2.6vw,4.6rem) !important}
+body.home .pr-panel-num .l{font-size:clamp(1rem,.92rem + .35vw,1.22rem) !important}
+body.home .pr-panel p a{font-size:1.08rem !important;padding:13px 30px !important}
