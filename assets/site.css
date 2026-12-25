@@ -6269,3 +6269,11 @@ main .fbtn,main .month-tab,main .bib-vpill{font-size:1.05rem !important;padding:
   main .hub-tab{font-size:1.05rem !important;padding:12px 20px;min-height:52px}
   main .fbtn,main .month-tab,main .bib-vpill{font-size:1rem !important;padding:10px 16px;min-height:46px}
 }
+
+/* Flash selo NOVO pulsando (2026-12-25, ordem de Marcos): Artigo do Dia e Estudo da Palavra na homepage. */
+body.home .destaque-hoje{position:relative}
+body.home .destaque-rotulo{display:block;padding-right:92px}
+.selo-novo{position:absolute;top:16px;right:16px;z-index:2;background:#bc3f0e;color:#fff;font-weight:900;font-size:.95rem;letter-spacing:.08em;line-height:1;padding:9px 14px;border:2px solid #e3b341;border-radius:999px;box-shadow:0 0 0 0 rgba(227,179,65,.75);animation:selo-novo-pulso 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes selo-novo-pulso{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(227,179,65,.75)}50%{transform:scale(1.12);box-shadow:0 0 0 12px rgba(227,179,65,0)}}
+@media (max-width:760px){.selo-novo{top:12px;right:12px;font-size:.85rem;padding:8px 12px}body.home .destaque-rotulo{padding-right:82px}}
+@media (prefers-reduced-motion:reduce){.selo-novo{animation:none}}
