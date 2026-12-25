@@ -458,25 +458,39 @@ Array.prototype.forEach.call(document.querySelectorAll("section.block .map-figur
   if(sec)sec.classList.add("map-detail");});
 })();
 
-/* Contador em tempo real (2026-12-25, ordem de Marcos): sinal de vida anonimo
-   a cada 25s; na homepage mostra online agora e visitantes hoje, somando +1
-   a cada pessoa que entra. */
+/* Contador em tempo real (2026-12-25, ordem de Marcos): cada pessoa que entra
+   soma +1 em "visitantes hoje" (uma vez por sessao) e entra no balde de
+   "online agora" (janela de 2 minutos). Contagem no servico Abacus, sem
+   guardar nome nem IP nosso; robos sem JavaScript nao contam. */
 (function(){
-  var sid;
-  try{
-    sid=sessionStorage.getItem("pr-sid");
-    if(!sid){sid=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem("pr-sid",sid);}
-  }catch(e){sid=Math.random().toString(36).slice(2)+Date.now().toString(36);}
+  var NS="pentecostalresponde-7f3a9c", API="https://abacus.jasoncameron.dev";
   function fmt(n){return n.toLocaleString("pt-BR");}
-  function bater(){
-    if(document.hidden)return;
-    fetch("/api/contador",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sid:sid}),keepalive:true})
-      .then(function(r){return r.json();})
-      .then(function(d){
-        var o=document.getElementById("contadorOnline"),h=document.getElementById("contadorHoje");
-        if(o&&typeof d.online==="number")o.textContent=fmt(d.online);
-        if(h&&typeof d.hoje==="number")h.textContent=fmt(d.hoje);
-      }).catch(function(){});
+  function diaSP(){return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo"}).format(new Date());}
+  function pegar(chave){return fetch(API+"/get/"+NS+"/"+chave,{cache:"no-store"}).then(function(r){return r.ok?r.json():{value:0};}).then(function(d){return d.value||0;}).catch(function(){return null;});}
+  function somar(chave){return fetch(API+"/hit/"+NS+"/"+chave,{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){return d.value||0;}).catch(function(){return null;});}
+  function mostrar(online,hoje){
+    var o=document.getElementById("contadorOnline"),h=document.getElementById("contadorHoje");
+    if(o&&online!==null)o.textContent=fmt(online);
+    if(h&&hoje!==null)h.textContent=fmt(hoje);
   }
-  bater();setInterval(bater,25000);
+  function atualizar(){
+    if(document.hidden)return;
+    var balde=Math.floor(Date.now()/120000), chaveHoje="visitas-"+diaSP(), chaveOnline="online-"+balde;
+    var jaHoje=false,jaOnline=false;
+    try{
+      jaHoje=!!sessionStorage.getItem("pr-contou-"+chaveHoje);
+      jaOnline=!!sessionStorage.getItem("pr-contou-"+chaveOnline);
+      if(!jaHoje)sessionStorage.setItem("pr-contou-"+chaveHoje,"1");
+      if(!jaOnline)sessionStorage.setItem("pr-contou-"+chaveOnline,"1");
+    }catch(e){}
+    Promise.all([
+      jaOnline?pegar(chaveOnline):somar(chaveOnline),
+      pegar("online-"+(balde-1)),
+      jaHoje?pegar(chaveHoje):somar(chaveHoje)
+    ]).then(function(v){
+      var online=Math.max(v[0]||0,v[1]||0);
+      mostrar(online||null,v[2]);
+    });
+  }
+  atualizar();setInterval(atualizar,15000);
 })();
