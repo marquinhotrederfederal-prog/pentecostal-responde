@@ -44,7 +44,14 @@ Array.prototype.forEach.call(navItems,function(item){
  toggle.addEventListener("click",function(){
   var willOpen=!item.classList.contains("open");closeSubmenus(item);
   item.classList.toggle("open",willOpen);
-  toggle.setAttribute("aria-expanded",willOpen?"true":"false");});
+  toggle.setAttribute("aria-expanded",willOpen?"true":"false");
+  var sub=item.querySelector(".submenu");
+  if(sub){sub.style.transform="";
+   if(willOpen&&window.getComputedStyle(sub).position==="absolute"){
+    var r=sub.getBoundingClientRect(),shift=0;
+    if(r.right>window.innerWidth-12)shift=window.innerWidth-12-r.right;
+    if(r.left+shift<12)shift=12-r.left;
+    if(shift)sub.style.transform="translateX("+shift+"px)";}}});
  item.addEventListener("focusout",function(e){
   if(!item.contains(e.relatedTarget)){item.classList.remove("open");
    toggle.setAttribute("aria-expanded","false");}});});
