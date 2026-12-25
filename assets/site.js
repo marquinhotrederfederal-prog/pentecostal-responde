@@ -457,3 +457,26 @@ Array.prototype.forEach.call(document.querySelectorAll("section.block .map-figur
  function(fig){var sec=fig.closest("section.block");
   if(sec)sec.classList.add("map-detail");});
 })();
+
+/* Contador em tempo real (2026-12-25, ordem de Marcos): sinal de vida anonimo
+   a cada 25s; na homepage mostra online agora e visitantes hoje, somando +1
+   a cada pessoa que entra. */
+(function(){
+  var sid;
+  try{
+    sid=sessionStorage.getItem("pr-sid");
+    if(!sid){sid=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem("pr-sid",sid);}
+  }catch(e){sid=Math.random().toString(36).slice(2)+Date.now().toString(36);}
+  function fmt(n){return n.toLocaleString("pt-BR");}
+  function bater(){
+    if(document.hidden)return;
+    fetch("/api/contador",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({sid:sid}),keepalive:true})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        var o=document.getElementById("contadorOnline"),h=document.getElementById("contadorHoje");
+        if(o&&typeof d.online==="number")o.textContent=fmt(d.online);
+        if(h&&typeof d.hoje==="number")h.textContent=fmt(d.hoje);
+      }).catch(function(){});
+  }
+  bater();setInterval(bater,25000);
+})();
