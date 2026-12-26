@@ -6342,3 +6342,27 @@ body.home .hero h1 .e-branco{color:#fff;-webkit-text-fill-color:#fff}
 body.home .hero h1 .fogo,body.home .hero h1 .fundamento{color:transparent;-webkit-text-fill-color:transparent;background-image:linear-gradient(180deg,#fff1b8 0%,#ffc233 30%,#ff8a00 58%,#ff5a00 82%,#e83a08 100%);background-size:100% 220%;background-position:50% 0%;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1px rgba(255,106,0,.55);text-shadow:none;filter:drop-shadow(0 0 6px rgba(255,122,0,.90)) drop-shadow(0 0 18px rgba(255,90,10,.60)) drop-shadow(0 3px 8px rgba(0,0,0,.65));animation:titulo-fogo-laranja 3.2s ease-in-out infinite}
 @keyframes titulo-fogo-laranja{0%,100%{background-position:50% 0%;filter:drop-shadow(0 0 5px rgba(255,122,0,.80)) drop-shadow(0 0 14px rgba(255,90,10,.50)) drop-shadow(0 3px 8px rgba(0,0,0,.65)) brightness(1)}50%{background-position:50% 38%;filter:drop-shadow(0 0 9px rgba(255,150,20,1)) drop-shadow(0 0 26px rgba(255,100,10,.75)) drop-shadow(0 3px 8px rgba(0,0,0,.65)) brightness(1.12)}}
 @media (prefers-reduced-motion:reduce){body.home .hero h1 .fogo,body.home .hero h1 .fundamento{animation:none}}
+
+/* Pastas maiores em todo o site (2026-12-26, prototipo aprovado por Marcos):
+   cartoes-pasta (.cards .card) com nome ~25px, descricao 17px, mais respiro.
+   So cartoes; menus, mapas e homepage fora. */
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .cards{gap:20px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .cards .card{padding:24px;gap:12px;border-radius:16px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .cards .card h2,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .cards .card h3{font-size:25px;line-height:1.3}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .cards .card p{font-size:17px;line-height:1.55}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .cards .card .tag{font-size:14px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .cards .card .go{font-size:17px}
+@media (max-width:600px){
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .cards .card{padding:20px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .cards .card h2,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .cards .card h3{font-size:23px}
+}
+@media (min-width:601px) and (max-width:900px){
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .cards .card h2,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .cards .card h3{overflow-wrap:break-word}
+@media (max-width:600px){
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .cards{grid-template-columns:1fr}
+}
