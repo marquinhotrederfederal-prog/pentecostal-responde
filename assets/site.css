@@ -6366,3 +6366,95 @@ html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .
 @media (max-width:600px){
 html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .cards{grid-template-columns:1fr}
 }
+
+/* Vistoria de espacos pequenos (2026-12-26, ordem de Marcos: "se tiver tu
+   modifica"): papeis que ainda estavam abaixo do padrao legivel aprovado
+   (pastas 25/17, leitura 18) sobem para o mesmo padrao. Fora: mapas, menu
+   principal (uma fileira) e hero da homepage. */
+footer p,footer a.mail{font-size:15px;line-height:1.55}
+footer .brand b,footer b{font-size:16px}
+header .brand small{font-size:11.5px}
+header .search-btn-label,header .ask-btn{font-size:15px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .sec-head h1,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .sec-head h2{font-size:32px;line-height:1.25}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) cite{font-size:15px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .btn{font-size:17px;padding:12px 20px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .tag{font-size:14px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .go{font-size:16px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .area-kicker{font-size:13px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .book-link .bl-title{font-size:20px;line-height:1.3}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .book-link .bl-desc{font-size:16px;line-height:1.5}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .book-link .bl-author,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .book-link .bl-go,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .book-link .bl-meta{font-size:15px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .dic-item b{font-size:19px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .dic-resumo{font-size:15.5px;line-height:1.5}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .dic-cat{font-size:13.5px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .gal-count{font-size:15px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .theme-back{font-size:16px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-tag{font-size:14px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door h3{font-size:24px;line-height:1.3}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door-meta,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door-go,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .pb-door-biglabel{font-size:16px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .apo-desc{font-size:16px;line-height:1.5}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .study-view-title{font-size:22px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .apo-jump-num,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .origin{font-size:15px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .theo-status{font-size:14px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) summary{font-size:16px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) dt,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) dd{font-size:15.5px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .st-chip,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .st-action,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .st-sense-chip{font-size:15px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-go,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-action{font-size:15px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .arm-name{font-size:16px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .arm-dates{font-size:14.5px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .donate-amount{font-size:16px}
+body.area-letras-menores main>section.block:not([id^="mapa"]):not([data-map-list]) h3{font-size:21px;line-height:1.3}
+body.area-letras-menores main>section.block:not([id^="mapa"]):not([data-map-list]) h4{font-size:19px;line-height:1.35}
+body.area-letras-menores main>section.block:not([id^="mapa"]):not([data-map-list]) h5{font-size:17px}
+@media (max-width:600px){
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .sec-head h1,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .sec-head h2{font-size:27px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .book-link .bl-title{font-size:18px}
+}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .pix-box p,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .pix-data span,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .pix-data b,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .pay-card p,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .pay-card span{font-size:15.5px;line-height:1.5}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) a.card h3,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .card h3{font-size:25px;line-height:1.3}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) a.card p,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .card p{font-size:17px;line-height:1.55}
+html body.area-letras-menores main>section.block:not([id^="mapa"]):not([data-map-list]) .scholar-card h4{font-size:19px}
+html body.area-letras-menores main>section.block:not([id^="mapa"]):not([data-map-list]) .scholar-card p{font-size:16px;line-height:1.55}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .study-link span,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .study-link b,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .study-link-go{font-size:16px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .theme-ask b{font-size:19px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .st-head h2,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list])>h2{font-size:30px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .st-result small,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .st-nav button{font-size:15px}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .apo-card b,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .apo-jump-card b{font-size:19px !important}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .theo-card span,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .theo-pos span{font-size:16px !important;line-height:1.55}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .theo-card h3{font-size:21px !important}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-verse .t,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-text{font-size:18px !important;line-height:1.65}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-navpill,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-navbtn,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-vlabel{font-size:15px !important}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .buy-step b,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .buy-step span,
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .miss-step span{font-size:15.5px !important;line-height:1.5}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .q-row b{font-size:18px !important;line-height:1.4}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .q-row .apo-desc{font-size:16px !important}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list])>a span{font-size:16px !important;line-height:1.55}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-rverse .t{font-size:18px !important;line-height:1.65}
+html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-cardhead b{font-size:16px !important}
