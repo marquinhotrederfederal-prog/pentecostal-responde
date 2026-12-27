@@ -458,55 +458,80 @@ Array.prototype.forEach.call(document.querySelectorAll("section.block .map-figur
   if(sec)sec.classList.add("map-detail");});
 })();
 
-/* Contador em tempo real (2026-12-25, ordem de Marcos): cada pessoa que entra
-   soma +1 em "visitantes hoje" (uma vez por sessao) e entra no balde de
-   "online agora" (janela de 2 minutos). Contagem no servico Abacus, sem
-   guardar nome nem IP nosso; robos sem JavaScript nao contam. */
+/* Contador em tempo real (2026-12-26, ordem de Marcos): "visitantes nas
+   ultimas 24 horas" andando com o relogio, igual ao Cloudflare: quem entra
+   soma +1 no balde da hora atual (uma vez em 24 horas por pessoa) e sai da
+   conta quando passam 24 horas, sem zerar a meia-noite. "Online agora"
+   segue na janela de 2 minutos. Contagem no servico Abacus, sem guardar
+   nome nem IP nosso; robos sem JavaScript nao contam. Nas primeiras 24h
+   apos a troca o numero enche aos poucos, pois as horas anteriores nao
+   foram guardadas nesse formato. */
 (function(){
   var NS="pentecostalresponde-7f3a9c", API="https://abacus.jasoncameron.dev";
-  /* Base de 25/12/2026: 5.513 visitantes unicos das ultimas 24h (Cloudflare,
-     print de Marcos) aproveitados como base de "visitantes hoje"; os novos
-     acessos somam por cima. Nos dias seguintes a contagem comeca do zero. */
-  var BASE_HOJE={"2026-12-25":5513};
+  var HORA=3600000;
   function fmt(n){return n.toLocaleString("pt-BR");}
-  function diaSP(){return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo"}).format(new Date());}
   function pegar(chave){return fetch(API+"/get/"+NS+"/"+chave,{cache:"no-store"}).then(function(r){return r.ok?r.json():{value:0};}).then(function(d){return d.value||0;}).catch(function(){return null;});}
   function somar(chave){return fetch(API+"/hit/"+NS+"/"+chave,{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){return d.value||0;}).catch(function(){return null;});}
-  var hojeAtual=null,hojeTimer=null;
-  function mostrarHoje(h,hoje){
-    /* Soma visivel: sobe de 1 em 1 ate o numero novo (5.513, 5.514, 5.515...) */
-    if(hojeAtual===null||hoje<hojeAtual||hoje-hojeAtual>60){hojeAtual=hoje;h.textContent=fmt(hoje);return;}
-    if(hoje===hojeAtual){h.textContent=fmt(hoje);return;}
-    if(hojeTimer)clearInterval(hojeTimer);
-    hojeTimer=setInterval(function(){
-      hojeAtual++;
-      h.textContent=fmt(hojeAtual);
-      if(hojeAtual>=hoje){clearInterval(hojeTimer);hojeTimer=null;}
+  var atual24=null,timer24=null;
+  function mostrar24(h,total){
+    /* Soma visivel: sobe de 1 em 1 ate o numero novo; se alguem saiu da
+       janela de 24h e o total caiu, mostra o numero certo na hora. */
+    if(atual24===null||total<atual24||total-atual24>60){atual24=total;h.textContent=fmt(total);return;}
+    if(total===atual24){h.textContent=fmt(total);return;}
+    if(timer24)clearInterval(timer24);
+    timer24=setInterval(function(){
+      atual24++;
+      h.textContent=fmt(atual24);
+      if(atual24>=total){clearInterval(timer24);timer24=null;}
     },140);
   }
-  function mostrar(online,hoje){
+  function mostrar(online,total24){
     var o=document.getElementById("contadorOnline"),h=document.getElementById("contadorHoje");
     if(o&&online!==null)o.textContent=fmt(online);
-    if(h&&hoje!==null)mostrarHoje(h,hoje);
+    if(h&&total24!==null)mostrar24(h,total24);
+  }
+  /* Soma das 23 horas anteriores guardada em memoria: so a hora atual e
+     relida a cada atualizacao; quando a hora vira, as anteriores sao
+     relidas e a hora que passou de 24h sai da conta. */
+  var somaAnteriores=null,horaDaSoma=null;
+  function anteriores(h){
+    if(somaAnteriores!==null&&horaDaSoma===h)return Promise.resolve(somaAnteriores);
+    var pedidos=[];
+    for(var i=1;i<=23;i++)pedidos.push(pegar("visitas-h-"+(h-i)));
+    return Promise.all(pedidos).then(function(v){
+      somaAnteriores=v.reduce(function(a,b){return a+(b||0);},0);
+      horaDaSoma=h;
+      return somaAnteriores;
+    });
   }
   function atualizar(){
     if(document.hidden)return;
-    var balde=Math.floor(Date.now()/120000), chaveHoje="visitas-"+diaSP(), chaveOnline="online-"+balde;
-    var jaHoje=false,jaOnline=false;
+    var agora=Date.now(),balde=Math.floor(agora/120000),h=Math.floor(agora/HORA);
+    var chaveOnline="online-"+balde,chaveHora="visitas-h-"+h;
+    var jaOnline=false,deveContar=true;
     try{
-      jaHoje=!!sessionStorage.getItem("pr-contou-"+chaveHoje);
       jaOnline=!!sessionStorage.getItem("pr-contou-"+chaveOnline);
-      if(!jaHoje)sessionStorage.setItem("pr-contou-"+chaveHoje,"1");
       if(!jaOnline)sessionStorage.setItem("pr-contou-"+chaveOnline,"1");
     }catch(e){}
+    try{
+      var ultima=+localStorage.getItem("pr-ultima-visita-24h")||0;
+      if(agora-ultima<24*HORA)deveContar=false;
+      else localStorage.setItem("pr-ultima-visita-24h",String(agora));
+    }catch(e){
+      try{
+        if(sessionStorage.getItem("pr-contou-24h-sessao"))deveContar=false;
+        else sessionStorage.setItem("pr-contou-24h-sessao","1");
+      }catch(e2){}
+    }
     Promise.all([
       jaOnline?pegar(chaveOnline):somar(chaveOnline),
       pegar("online-"+(balde-1)),
-      jaHoje?pegar(chaveHoje):somar(chaveHoje)
+      deveContar?somar(chaveHora):pegar(chaveHora),
+      anteriores(h)
     ]).then(function(v){
       var online=Math.max(v[0]||0,v[1]||0);
-      var hoje=v[2]===null?null:v[2]+(BASE_HOJE[diaSP()]||0);
-      mostrar(online||null,hoje);
+      var total24=v[2]===null?null:v[2]+v[3];
+      mostrar(online||null,total24);
     });
   }
   atualizar();setInterval(atualizar,5000);
