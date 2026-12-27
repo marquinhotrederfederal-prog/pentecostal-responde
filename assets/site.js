@@ -493,15 +493,19 @@ Array.prototype.forEach.call(document.querySelectorAll("section.block .map-figur
   /* Soma das 23 horas anteriores guardada em memoria: so a hora atual e
      relida a cada atualizacao; quando a hora vira, as anteriores sao
      relidas e a hora que passou de 24h sai da conta. */
-  var somaAnteriores=null,horaDaSoma=null;
+  var somaAnteriores=null,horaDaSoma=null,quandoDaSoma=0;
   function anteriores(h){
-    if(somaAnteriores!==null&&horaDaSoma===h)return Promise.resolve(somaAnteriores);
+    /* Relê as horas anteriores a cada 5 minutos (e na virada da hora).
+       Se alguma leitura falhar, NÃO guarda a soma baixa: tenta de novo na
+       próxima atualização, para o número não ficar travado embaixo. */
+    if(somaAnteriores!==null&&horaDaSoma===h&&Date.now()-quandoDaSoma<300000)
+      return Promise.resolve(somaAnteriores);
     var pedidos=[];
     for(var i=1;i<=23;i++)pedidos.push(pegar("visitas-h-"+(h-i)));
     return Promise.all(pedidos).then(function(v){
-      somaAnteriores=v.reduce(function(a,b){return a+(b||0);},0);
-      horaDaSoma=h;
-      return somaAnteriores;
+      var soma=v.reduce(function(a,b){return a+(b||0);},0);
+      if(v.indexOf(null)<0){somaAnteriores=soma;horaDaSoma=h;quandoDaSoma=Date.now();}
+      return somaAnteriores!==null&&horaDaSoma===h?Math.max(soma,somaAnteriores):soma;
     });
   }
   function atualizar(){
@@ -531,8 +535,13 @@ Array.prototype.forEach.call(document.querySelectorAll("section.block .map-figur
     ]).then(function(v){
       var online=Math.max(v[0]||0,v[1]||0);
       var total24=v[2]===null?null:v[2]+v[3];
-      mostrar(online||null,total24);
+      /* Online mostra o número certo, inclusive descendo; quem está na
+         página conta no balde atual, então o mínimo honesto é 1. */
+      mostrar(Math.max(online,1),total24);
     });
   }
   atualizar();setInterval(atualizar,5000);
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden)atualizar();
+  });
 })();
