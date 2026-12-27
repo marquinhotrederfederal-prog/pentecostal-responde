@@ -508,8 +508,12 @@ Array.prototype.forEach.call(document.querySelectorAll("section.block .map-figur
       return somaAnteriores!==null&&horaDaSoma===h?Math.max(soma,somaAnteriores):soma;
     });
   }
+  var ultimoOnline=null;
   function atualizar(){
-    if(document.hidden)return;
+    /* Sem parar em aba de segundo plano: quem deixa o site aberto no PC
+       enquanto usa o celular continua contando no balde de 2 minutos e o
+       numero da tela acompanha o dos outros aparelhos (o navegador reduz
+       o ritmo da aba escondida, mas nao congela de vez). */
     var agora=Date.now(),balde=Math.floor(agora/120000),h=Math.floor(agora/HORA);
     var chaveOnline="online-"+balde,chaveHora="visitas-h-"+h;
     var jaOnline=false,deveContar=true;
@@ -533,11 +537,18 @@ Array.prototype.forEach.call(document.querySelectorAll("section.block .map-figur
       deveContar?somar(chaveHora):pegar(chaveHora),
       anteriores(h)
     ]).then(function(v){
-      var online=Math.max(v[0]||0,v[1]||0);
       var total24=v[2]===null?null:v[2]+v[3];
-      /* Online mostra o número certo, inclusive descendo; quem está na
-         página conta no balde atual, então o mínimo honesto é 1. */
-      mostrar(Math.max(online,1),total24);
+      /* Leitura que falha nao derruba o online para 1: mantem o ultimo
+         numero bom e tenta de novo em 5 segundos. Sem falha, mostra o
+         numero certo, inclusive descendo; quem esta na pagina conta no
+         balde atual, entao o minimo honesto e 1. */
+      if(v[0]===null||v[1]===null){
+        if(ultimoOnline!==null)mostrar(ultimoOnline,total24);
+        else mostrar(Math.max(v[0]||0,v[1]||0,1),total24);
+        return;
+      }
+      ultimoOnline=Math.max(v[0],v[1],1);
+      mostrar(ultimoOnline,total24);
     });
   }
   atualizar();setInterval(atualizar,5000);
