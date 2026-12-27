@@ -106,21 +106,52 @@ async function marcar(cache, chave, segundos) {
   } catch (e) {}
 }
 
-async function calcular() {
+async function somaAnteriores(cache, hora) {
+  // Soma das 23 horas anteriores: calculada uma vez por hora e guardada
+  // no cache da borda. Sem isso seriam 26 leituras a cada pedido, o que
+  // estoura o limite do servico e derruba a leitura inteira.
+  const chaveCache = "https://contador.interno/anteriores-" + hora;
+  try {
+    const r = await cache.match(chaveCache);
+    if (r) {
+      const v = await r.json();
+      if (typeof v.soma === "number") return v.soma;
+    }
+  } catch (e) {}
+  const chaves = [];
+  for (let i = 1; i < 24; i++) chaves.push("visitas-h-" + (hora - i));
+  const valores = [];
+  for (let i = 0; i < chaves.length; i += 6) {
+    const lote = await Promise.all(chaves.slice(i, i + 6).map((c) => pegarComRetry(c, 3)));
+    valores.push(...lote);
+  }
+  if (valores.some((v) => v === null)) return null;
+  const soma = valores.reduce((a, b) => a + b, 0);
+  try {
+    await cache.put(chaveCache, new Response(JSON.stringify({ soma }), {
+      headers: { "content-type": "application/json", "cache-control": "max-age=7200" },
+    }));
+  } catch (e) {}
+  return soma;
+}
+
+async function calcular(cache) {
   const agora = Date.now();
   const balde = Math.floor(agora / 120000);
   const hora = Math.floor(agora / 3600000);
-  const chavesHoras = [];
-  for (let i = 0; i < 24; i++) chavesHoras.push("visitas-h-" + (hora - i));
-  const leituras = await Promise.all([
-    pegarComRetry("online-" + balde, 2),
-    pegarComRetry("online-" + (balde - 1), 2),
-    ...chavesHoras.map((c) => pegarComRetry(c, 2)),
+  const [onAtual, onAnterior, horaAtual, anteriores] = await Promise.all([
+    pegarComRetry("online-" + balde, 3),
+    pegarComRetry("online-" + (balde - 1), 3),
+    pegarComRetry("visitas-h-" + hora, 3),
+    somaAnteriores(cache, hora),
   ]);
-  if (leituras.some((v) => v === null)) return null; // incompleto: nao mostra parcial
-  const online = Math.max(leituras[0], leituras[1], 1);
-  const visitas24 = leituras.slice(2).reduce((a, b) => a + b, 0);
-  return { online, visitas24, quando: agora, fonte: "cloudflare-function" };
+  if ([onAtual, onAnterior, horaAtual, anteriores].some((v) => v === null)) return null;
+  return {
+    online: Math.max(onAtual, onAnterior, 1),
+    visitas24: horaAtual + anteriores,
+    quando: agora,
+    fonte: "cloudflare-function",
+  };
 }
 
 export async function onRequestPost(context) {
@@ -169,10 +200,10 @@ export async function onRequestPost(context) {
   }
 
   const guardado = await lerEstadoGuardado(cache);
-  if (!registrou && guardado && agora - guardado.quando < FRESCOR_MS) {
+  if (guardado && agora - guardado.quando < FRESCOR_MS) {
     return json(guardado);
   }
-  const estado = await calcular();
+  const estado = await calcular(cache);
   if (estado) {
     await guardarEstado(cache, estado);
     return json(estado);
