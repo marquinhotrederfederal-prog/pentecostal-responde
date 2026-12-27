@@ -1,0 +1,11 @@
+name = "pentecostal-responde-contador"
+main = "src/index.js"
+compatibility_date = "2026-12-27"
+
+[[durable_objects.bindings]]
+name = "CONTADOR_DO"
+class_name = "ContadorDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ContadorDO"]

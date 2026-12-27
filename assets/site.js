@@ -458,53 +458,30 @@ Array.prototype.forEach.call(document.querySelectorAll("section.block .map-figur
   if(sec)sec.classList.add("map-detail");});
 })();
 
-/* Contador em tempo real (2026-12-26, ordem de Marcos; correcao robusta
-   2026-12-27 apos telas mostrarem 14, 15 e 0 com a conta real em 77):
-   "visitantes nas ultimas 24 horas" andando com o relogio: quem entra
-   soma +1 no balde da hora atual (uma vez em 24 horas por pessoa) e sai
-   da conta quando passam 24 horas. "Online agora" na janela de 2 minutos.
-   Contagem no servico Abacus, sem guardar nome nem IP nosso; robos sem
-   JavaScript nao contam.
-   Regras da correcao robusta:
-   - Leitura que falha (rede, limite do servico) NUNCA vira zero: so o
-     "nao existe ainda" (404) vale zero. Falha = sem numero novo.
-   - O total de 24h so e mostrado com as 24 horas lidas por completo;
-     soma parcial nao aparece na tela. Sem leitura completa, fica o
-     ultimo numero bom guardado no aparelho.
-   - Poucos pedidos: paginas internas so registram a visita; a pagina
-     inicial le o online a cada 15s e as 23 horas anteriores uma vez
-     por hora, em lotes pequenos com nova tentativa. Antes eram 3
-     pedidos a cada 5s por visitante, o que estourava o limite do
-     servico gratuito e derrubava as leituras para zero parcial. */
+/* Contador proprio no Cloudflare (2026-12-27, pode de Marcos:
+   "Pode criar nosso contador proprio no Cloudflare").
+   Um pedido so para /api/contador, no proprio dominio, devolve
+   "online agora" (janela de 2 minutos, aba em segundo plano conta)
+   e "visitantes nas ultimas 24 horas" (uma vez em 24h por pessoa,
+   janela andando com o relogio, sem zerar a meia-noite).
+   Leitura que falha nunca mostra 0 nem parcial: a tela mantem o
+   ultimo numero bom guardado no aparelho. */
 (function(){
-  var NS="pentecostalresponde-7f3a9c", API="https://abacus.jasoncameron.dev";
   var HORA=3600000;
   var temPainel=!!(document.getElementById("contadorOnline")||document.getElementById("contadorHoje"));
   function fmt(n){return n.toLocaleString("pt-BR");}
-  function pegar(chave){
-    return fetch(API+"/get/"+NS+"/"+chave,{cache:"no-store"}).then(function(r){
-      if(r.status===404)return 0;
-      if(!r.ok)return null;
-      return r.json().then(function(d){return typeof d.value==="number"?d.value:null;});
-    }).catch(function(){return null;});
-  }
-  function somar(chave){
-    return fetch(API+"/hit/"+NS+"/"+chave,{cache:"no-store"}).then(function(r){
-      if(!r.ok)return null;
-      return r.json().then(function(d){return typeof d.value==="number"?d.value:null;});
-    }).catch(function(){return null;});
-  }
-  function espera(ms){return new Promise(function(res){setTimeout(res,ms);});}
-  function pegarComRetry(chave,tentativas){
-    return pegar(chave).then(function(v){
-      if(v!==null||tentativas<=0)return v;
-      return espera(800).then(function(){return pegarComRetry(chave,tentativas-1);});
-    });
-  }
-  var atual24=null,timer24=null,ultimoOnline=null;
+  var id="";
+  try{
+    id=localStorage.getItem("pr-aparelho-id")||"";
+    if(!id){
+      id="a"+Math.random().toString(36).slice(2)+Date.now().toString(36);
+      localStorage.setItem("pr-aparelho-id",id);
+    }
+  }catch(e){id="sessao"+Math.random().toString(36).slice(2);}
+  var atual24=null,timer24=null;
   function mostrar24(total){
     var h=document.getElementById("contadorHoje");
-    if(!h||total===null)return;
+    if(!h||typeof total!=="number")return;
     try{localStorage.setItem("pr-contador-24h-bom",JSON.stringify({total:total,quando:Date.now()}));}catch(e){}
     if(atual24===null||total<atual24||total-atual24>60){atual24=total;h.textContent=fmt(total);return;}
     if(total===atual24){h.textContent=fmt(total);return;}
@@ -516,88 +493,31 @@ Array.prototype.forEach.call(document.querySelectorAll("section.block .map-figur
   }
   function mostrarOnline(n){
     var o=document.getElementById("contadorOnline");
-    if(o&&n!==null)o.textContent=fmt(n);
+    if(o&&typeof n==="number")o.textContent=fmt(n);
   }
-  /* Ultimo numero bom guardado: a tela abre mostrando ele (se tiver
-     menos de 3 horas) em vez de zero ou traco, e so troca quando uma
-     leitura completa nova chega. */
   try{
     var bom=JSON.parse(localStorage.getItem("pr-contador-24h-bom")||"null");
     if(bom&&typeof bom.total==="number"&&Date.now()-bom.quando<3*HORA)mostrar24(bom.total);
   }catch(e){}
-  /* Soma das 23 horas anteriores: lida uma vez por hora, em lotes de 6
-     com nova tentativa. Se qualquer hora falhar de vez, devolve null e
-     o total nao e mostrado parcial; tenta de novo no proximo ciclo. */
-  var somaAnteriores=null,horaDaSoma=null,pedindoAnteriores=false;
-  function anteriores(h){
-    if(somaAnteriores!==null&&horaDaSoma===h)return Promise.resolve(somaAnteriores);
-    if(pedindoAnteriores)return Promise.resolve(null);
-    pedindoAnteriores=true;
-    var chaves=[];
-    for(var i=1;i<=23;i++)chaves.push("visitas-h-"+(h-i));
-    var soma=0,falhou=false;
-    function lote(inicio){
-      if(inicio>=chaves.length)return Promise.resolve();
-      var parte=chaves.slice(inicio,inicio+6).map(function(c){return pegarComRetry(c,2);});
-      return Promise.all(parte).then(function(v){
-        v.forEach(function(x){if(x===null)falhou=true;else soma+=x;});
-        return lote(inicio+6);
-      });
-    }
-    return lote(0).then(function(){
-      pedindoAnteriores=false;
-      if(falhou)return null;
-      somaAnteriores=soma;horaDaSoma=h;
-      return soma;
-    });
-  }
-  var baldeAnterior=null,valorAnterior=0;
   function atualizar(){
-    var agora=Date.now(),balde=Math.floor(agora/120000),h=Math.floor(agora/HORA);
-    var chaveOnline="online-"+balde,chaveHora="visitas-h-"+h;
-    var jaOnline=false,deveContar=true;
-    try{
-      jaOnline=!!sessionStorage.getItem("pr-contou-"+chaveOnline);
-      if(!jaOnline)sessionStorage.setItem("pr-contou-"+chaveOnline,"1");
-    }catch(e){}
+    var agora=Date.now(),novo24=false;
     try{
       var ultima=+localStorage.getItem("pr-ultima-visita-24h")||0;
-      if(agora-ultima<24*HORA)deveContar=false;
-      else localStorage.setItem("pr-ultima-visita-24h",String(agora));
-    }catch(e){
-      try{
-        if(sessionStorage.getItem("pr-contou-24h-sessao"))deveContar=false;
-        else sessionStorage.setItem("pr-contou-24h-sessao","1");
-      }catch(e2){}
-    }
-    /* Registro: soma no balde online uma vez por balde e na hora uma
-       vez em 24h. Aba escondida continua registrada; pagina interna
-       (sem painel) nao faz leitura nenhuma. */
-    var registroOnline=jaOnline?null:somar(chaveOnline);
-    var registroHora=deveContar?somar(chaveHora):null;
-    if(!temPainel||document.hidden)return;
-    var lerAnterior=(baldeAnterior!==balde);
-    /* Online e total de 24h separados: a leitura lenta das 23 horas
-       nao segura o numero do online na tela. */
-    Promise.all([
-      registroOnline||pegar(chaveOnline),
-      lerAnterior?pegar("online-"+(balde-1)):Promise.resolve(valorAnterior)
-    ]).then(function(v){
-      if(lerAnterior&&v[1]!==null){baldeAnterior=balde;valorAnterior=v[1];}
-      if(v[0]!==null){
-        ultimoOnline=Math.max(v[0],valorAnterior||0,1);
-        mostrarOnline(ultimoOnline);
-      }else if(ultimoOnline!==null){
-        mostrarOnline(ultimoOnline);
-      }
-    });
-    Promise.all([
-      registroHora||pegar(chaveHora),
-      anteriores(h)
-    ]).then(function(v){
-      if(v[0]!==null&&v[1]!==null)mostrar24(v[0]+v[1]);
-      /* Sem leitura completa, a tela mantem o ultimo numero bom. */
-    });
+      if(agora-ultima>=24*HORA)novo24=true;
+    }catch(e){}
+    fetch("/api/contador",{
+      method:"POST",
+      headers:{"content-type":"application/json"},
+      body:JSON.stringify({id:id,novo24:novo24}),
+      cache:"no-store"
+    }).then(function(r){
+      if(!r.ok)return null;
+      return r.json();
+    }).then(function(d){
+      if(!d)return; /* falha: mantem o ultimo numero bom na tela */
+      if(novo24){try{localStorage.setItem("pr-ultima-visita-24h",String(agora));}catch(e){}}
+      if(temPainel){mostrarOnline(d.online);mostrar24(d.visitas24);}
+    }).catch(function(){});
   }
   atualizar();
   setInterval(atualizar,temPainel?15000:60000);
