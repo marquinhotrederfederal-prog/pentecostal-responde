@@ -458,62 +458,101 @@ Array.prototype.forEach.call(document.querySelectorAll("section.block .map-figur
   if(sec)sec.classList.add("map-detail");});
 })();
 
-/* Contador em tempo real (2026-12-26, ordem de Marcos): "visitantes nas
-   ultimas 24 horas" andando com o relogio, igual ao Cloudflare: quem entra
-   soma +1 no balde da hora atual (uma vez em 24 horas por pessoa) e sai da
-   conta quando passam 24 horas, sem zerar a meia-noite. "Online agora"
-   segue na janela de 2 minutos. Contagem no servico Abacus, sem guardar
-   nome nem IP nosso; robos sem JavaScript nao contam. Nas primeiras 24h
-   apos a troca o numero enche aos poucos, pois as horas anteriores nao
-   foram guardadas nesse formato. */
+/* Contador em tempo real (2026-12-26, ordem de Marcos; correcao robusta
+   2026-12-27 apos telas mostrarem 14, 15 e 0 com a conta real em 77):
+   "visitantes nas ultimas 24 horas" andando com o relogio: quem entra
+   soma +1 no balde da hora atual (uma vez em 24 horas por pessoa) e sai
+   da conta quando passam 24 horas. "Online agora" na janela de 2 minutos.
+   Contagem no servico Abacus, sem guardar nome nem IP nosso; robos sem
+   JavaScript nao contam.
+   Regras da correcao robusta:
+   - Leitura que falha (rede, limite do servico) NUNCA vira zero: so o
+     "nao existe ainda" (404) vale zero. Falha = sem numero novo.
+   - O total de 24h so e mostrado com as 24 horas lidas por completo;
+     soma parcial nao aparece na tela. Sem leitura completa, fica o
+     ultimo numero bom guardado no aparelho.
+   - Poucos pedidos: paginas internas so registram a visita; a pagina
+     inicial le o online a cada 15s e as 23 horas anteriores uma vez
+     por hora, em lotes pequenos com nova tentativa. Antes eram 3
+     pedidos a cada 5s por visitante, o que estourava o limite do
+     servico gratuito e derrubava as leituras para zero parcial. */
 (function(){
   var NS="pentecostalresponde-7f3a9c", API="https://abacus.jasoncameron.dev";
   var HORA=3600000;
+  var temPainel=!!(document.getElementById("contadorOnline")||document.getElementById("contadorHoje"));
   function fmt(n){return n.toLocaleString("pt-BR");}
-  function pegar(chave){return fetch(API+"/get/"+NS+"/"+chave,{cache:"no-store"}).then(function(r){return r.ok?r.json():{value:0};}).then(function(d){return d.value||0;}).catch(function(){return null;});}
-  function somar(chave){return fetch(API+"/hit/"+NS+"/"+chave,{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){return d.value||0;}).catch(function(){return null;});}
-  var atual24=null,timer24=null;
-  function mostrar24(h,total){
-    /* Soma visivel: sobe de 1 em 1 ate o numero novo; se alguem saiu da
-       janela de 24h e o total caiu, mostra o numero certo na hora. */
+  function pegar(chave){
+    return fetch(API+"/get/"+NS+"/"+chave,{cache:"no-store"}).then(function(r){
+      if(r.status===404)return 0;
+      if(!r.ok)return null;
+      return r.json().then(function(d){return typeof d.value==="number"?d.value:null;});
+    }).catch(function(){return null;});
+  }
+  function somar(chave){
+    return fetch(API+"/hit/"+NS+"/"+chave,{cache:"no-store"}).then(function(r){
+      if(!r.ok)return null;
+      return r.json().then(function(d){return typeof d.value==="number"?d.value:null;});
+    }).catch(function(){return null;});
+  }
+  function espera(ms){return new Promise(function(res){setTimeout(res,ms);});}
+  function pegarComRetry(chave,tentativas){
+    return pegar(chave).then(function(v){
+      if(v!==null||tentativas<=0)return v;
+      return espera(800).then(function(){return pegarComRetry(chave,tentativas-1);});
+    });
+  }
+  var atual24=null,timer24=null,ultimoOnline=null;
+  function mostrar24(total){
+    var h=document.getElementById("contadorHoje");
+    if(!h||total===null)return;
+    try{localStorage.setItem("pr-contador-24h-bom",JSON.stringify({total:total,quando:Date.now()}));}catch(e){}
     if(atual24===null||total<atual24||total-atual24>60){atual24=total;h.textContent=fmt(total);return;}
     if(total===atual24){h.textContent=fmt(total);return;}
     if(timer24)clearInterval(timer24);
     timer24=setInterval(function(){
-      atual24++;
-      h.textContent=fmt(atual24);
+      atual24++;h.textContent=fmt(atual24);
       if(atual24>=total){clearInterval(timer24);timer24=null;}
     },140);
   }
-  function mostrar(online,total24){
-    var o=document.getElementById("contadorOnline"),h=document.getElementById("contadorHoje");
-    if(o&&online!==null)o.textContent=fmt(online);
-    if(h&&total24!==null)mostrar24(h,total24);
+  function mostrarOnline(n){
+    var o=document.getElementById("contadorOnline");
+    if(o&&n!==null)o.textContent=fmt(n);
   }
-  /* Soma das 23 horas anteriores guardada em memoria: so a hora atual e
-     relida a cada atualizacao; quando a hora vira, as anteriores sao
-     relidas e a hora que passou de 24h sai da conta. */
-  var somaAnteriores=null,horaDaSoma=null,quandoDaSoma=0;
+  /* Ultimo numero bom guardado: a tela abre mostrando ele (se tiver
+     menos de 3 horas) em vez de zero ou traco, e so troca quando uma
+     leitura completa nova chega. */
+  try{
+    var bom=JSON.parse(localStorage.getItem("pr-contador-24h-bom")||"null");
+    if(bom&&typeof bom.total==="number"&&Date.now()-bom.quando<3*HORA)mostrar24(bom.total);
+  }catch(e){}
+  /* Soma das 23 horas anteriores: lida uma vez por hora, em lotes de 6
+     com nova tentativa. Se qualquer hora falhar de vez, devolve null e
+     o total nao e mostrado parcial; tenta de novo no proximo ciclo. */
+  var somaAnteriores=null,horaDaSoma=null,pedindoAnteriores=false;
   function anteriores(h){
-    /* Relê as horas anteriores a cada 5 minutos (e na virada da hora).
-       Se alguma leitura falhar, NÃO guarda a soma baixa: tenta de novo na
-       próxima atualização, para o número não ficar travado embaixo. */
-    if(somaAnteriores!==null&&horaDaSoma===h&&Date.now()-quandoDaSoma<300000)
-      return Promise.resolve(somaAnteriores);
-    var pedidos=[];
-    for(var i=1;i<=23;i++)pedidos.push(pegar("visitas-h-"+(h-i)));
-    return Promise.all(pedidos).then(function(v){
-      var soma=v.reduce(function(a,b){return a+(b||0);},0);
-      if(v.indexOf(null)<0){somaAnteriores=soma;horaDaSoma=h;quandoDaSoma=Date.now();}
-      return somaAnteriores!==null&&horaDaSoma===h?Math.max(soma,somaAnteriores):soma;
+    if(somaAnteriores!==null&&horaDaSoma===h)return Promise.resolve(somaAnteriores);
+    if(pedindoAnteriores)return Promise.resolve(null);
+    pedindoAnteriores=true;
+    var chaves=[];
+    for(var i=1;i<=23;i++)chaves.push("visitas-h-"+(h-i));
+    var soma=0,falhou=false;
+    function lote(inicio){
+      if(inicio>=chaves.length)return Promise.resolve();
+      var parte=chaves.slice(inicio,inicio+6).map(function(c){return pegarComRetry(c,2);});
+      return Promise.all(parte).then(function(v){
+        v.forEach(function(x){if(x===null)falhou=true;else soma+=x;});
+        return lote(inicio+6);
+      });
+    }
+    return lote(0).then(function(){
+      pedindoAnteriores=false;
+      if(falhou)return null;
+      somaAnteriores=soma;horaDaSoma=h;
+      return soma;
     });
   }
-  var ultimoOnline=null;
+  var baldeAnterior=null,valorAnterior=0;
   function atualizar(){
-    /* Sem parar em aba de segundo plano: quem deixa o site aberto no PC
-       enquanto usa o celular continua contando no balde de 2 minutos e o
-       numero da tela acompanha o dos outros aparelhos (o navegador reduz
-       o ritmo da aba escondida, mas nao congela de vez). */
     var agora=Date.now(),balde=Math.floor(agora/120000),h=Math.floor(agora/HORA);
     var chaveOnline="online-"+balde,chaveHora="visitas-h-"+h;
     var jaOnline=false,deveContar=true;
@@ -531,27 +570,37 @@ Array.prototype.forEach.call(document.querySelectorAll("section.block .map-figur
         else sessionStorage.setItem("pr-contou-24h-sessao","1");
       }catch(e2){}
     }
+    /* Registro: soma no balde online uma vez por balde e na hora uma
+       vez em 24h. Aba escondida continua registrada; pagina interna
+       (sem painel) nao faz leitura nenhuma. */
+    var registroOnline=jaOnline?null:somar(chaveOnline);
+    var registroHora=deveContar?somar(chaveHora):null;
+    if(!temPainel||document.hidden)return;
+    var lerAnterior=(baldeAnterior!==balde);
+    /* Online e total de 24h separados: a leitura lenta das 23 horas
+       nao segura o numero do online na tela. */
     Promise.all([
-      jaOnline?pegar(chaveOnline):somar(chaveOnline),
-      pegar("online-"+(balde-1)),
-      deveContar?somar(chaveHora):pegar(chaveHora),
+      registroOnline||pegar(chaveOnline),
+      lerAnterior?pegar("online-"+(balde-1)):Promise.resolve(valorAnterior)
+    ]).then(function(v){
+      if(lerAnterior&&v[1]!==null){baldeAnterior=balde;valorAnterior=v[1];}
+      if(v[0]!==null){
+        ultimoOnline=Math.max(v[0],valorAnterior||0,1);
+        mostrarOnline(ultimoOnline);
+      }else if(ultimoOnline!==null){
+        mostrarOnline(ultimoOnline);
+      }
+    });
+    Promise.all([
+      registroHora||pegar(chaveHora),
       anteriores(h)
     ]).then(function(v){
-      var total24=v[2]===null?null:v[2]+v[3];
-      /* Leitura que falha nao derruba o online para 1: mantem o ultimo
-         numero bom e tenta de novo em 5 segundos. Sem falha, mostra o
-         numero certo, inclusive descendo; quem esta na pagina conta no
-         balde atual, entao o minimo honesto e 1. */
-      if(v[0]===null||v[1]===null){
-        if(ultimoOnline!==null)mostrar(ultimoOnline,total24);
-        else mostrar(Math.max(v[0]||0,v[1]||0,1),total24);
-        return;
-      }
-      ultimoOnline=Math.max(v[0],v[1],1);
-      mostrar(ultimoOnline,total24);
+      if(v[0]!==null&&v[1]!==null)mostrar24(v[0]+v[1]);
+      /* Sem leitura completa, a tela mantem o ultimo numero bom. */
     });
   }
-  atualizar();setInterval(atualizar,5000);
+  atualizar();
+  setInterval(atualizar,temPainel?15000:60000);
   document.addEventListener("visibilitychange",function(){
     if(!document.hidden)atualizar();
   });
