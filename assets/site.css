@@ -6458,3 +6458,10 @@ html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .
 html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list])>a span{font-size:16px !important;line-height:1.55}
 html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-rverse .t{font-size:18px !important;line-height:1.65}
 html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .bib-cardhead b{font-size:16px !important}
+
+/* Cartao de livro: capa centralizada, texto completando embaixo do livro, linhas curtas (aprovado por Marcos 2026-12-27) */
+.book-card{display:flex;flex-direction:column;align-items:center;text-align:center}
+.book-card .book-cover{width:min(230px,70%)}
+.book-card .book-info{max-width:560px;margin-inline:auto}
+.book-card .book-meta{text-align:center}
+.book-card .acts{justify-content:center}
