@@ -6482,3 +6482,8 @@ body.home .pr-panel p[style],body.home .pr-panel-action{display:block!important;
 body.home .pr-panel p a,body.home .pr-panel-btn{font-size:17px!important;padding:11px 28px!important}
 @media (max-width:900px){body.home .pr-panel-grid{grid-template-columns:repeat(3,1fr)!important}}
 @media (max-width:640px){body.home .pr-panel{padding:22px 16px!important}body.home .pr-panel h2{font-size:27px!important}body.home .pr-panel-grid{grid-template-columns:repeat(2,1fr)!important}body.home .pr-panel-num .n{font-size:36px!important}body.home .pr-panel-num .l,body.home .pr-panel-visitantes .contador-hoje{font-size:14px!important}}
+
+/* 29/12/2026 Marcos: visitantes 24h no mesmo tamanho padrao do numero de cima (online agora) */
+body.home .pr-panel-visitantes .contador-hoje{font-size:16px!important}
+body.home .pr-panel-visitantes .contador-hoje b{font-size:48px!important;line-height:1.05!important;margin-top:6px!important}
+@media (max-width:640px){body.home .pr-panel-visitantes .contador-hoje{font-size:14px!important}body.home .pr-panel-visitantes .contador-hoje b{font-size:36px!important}}
