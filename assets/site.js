@@ -4,6 +4,14 @@
 "use strict";
 var PREFIX=document.body.getAttribute("data-prefix")||"";
 function $(id){return document.getElementById(id);}
+/* Ao Vivo no menu, primeiro item, vermelho (aprovado por Marcos 29/12/2026) */
+(function(){var nav=document.getElementById("mainNav");if(!nav)return;
+if(nav.querySelector(".live-link"))return;
+var a=document.createElement("a");a.className="live-link";a.href=PREFIX+"ao-vivo/";
+a.setAttribute("aria-label","Ao Vivo — culto ao vivo");a.title="Ao Vivo — culto ao vivo";
+a.innerHTML='<span class="live-dot" aria-hidden="true"></span>Ao Vivo';
+nav.insertBefore(a,nav.firstChild);})();
+
 function norm(t){return (t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
 function esc(t){return String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 window.prToast=function(msg){var t=$("toast");if(!t)return;t.textContent=msg;t.className="toast show";

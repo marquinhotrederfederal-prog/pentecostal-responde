@@ -6487,3 +6487,39 @@ body.home .pr-panel p a,body.home .pr-panel-btn{font-size:17px!important;padding
 body.home .pr-panel-visitantes .contador-hoje{font-size:16px!important}
 body.home .pr-panel-visitantes .contador-hoje b{font-size:48px!important;line-height:1.05!important;margin-top:6px!important}
 @media (max-width:640px){body.home .pr-panel-visitantes .contador-hoje{font-size:14px!important}body.home .pr-panel-visitantes .contador-hoje b{font-size:36px!important}}
+/* Ao Vivo 29/12/2026 — menu vermelho primeiro + pagina do culto (prototipo aprovado por Marcos) */
+nav a.live-link{color:#fff!important;background:linear-gradient(180deg,#e11,#900);box-shadow:0 0 18px rgba(238,17,17,.45);font-weight:800;letter-spacing:.5px;border-radius:8px}
+nav a.live-link:hover{background:linear-gradient(180deg,#f22,#a00)}
+nav a.live-link .live-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;margin-right:8px;box-shadow:0 0 0 5px rgba(255,255,255,.25);animation:livePulse 1.6s infinite}
+@keyframes livePulse{0%,100%{opacity:1}50%{opacity:.45}}
+.ao-vivo-page{background:radial-gradient(900px 420px at 50% -80px,rgba(90,60,8,.65),transparent),#0b0906;color:#f5ead2;border-radius:18px;padding:34px 28px 44px;margin:18px auto 34px}
+.ao-vivo-page .kicker{color:#ff5544;font-weight:800;letter-spacing:3px;text-align:center;font-size:15px}
+.ao-vivo-page h1{text-align:center;font-size:56px;color:#fff;margin:8px 0}
+.ao-vivo-page h1 em{color:#e8c34a;font-style:normal}
+.ao-vivo-page .sub{text-align:center;font-size:20px;color:#e6d5a8;margin-bottom:26px}
+.ao-vivo-page .grid{display:grid;grid-template-columns:1fr 340px;gap:22px}
+.ao-vivo-page .player{position:relative;aspect-ratio:16/9;border:3px solid #c9a227;border-radius:18px;overflow:hidden;background:radial-gradient(700px 340px at 50% 20%,#8a5a12,#241605 55%,#090604);box-shadow:0 24px 70px rgba(0,0,0,.8),0 0 42px rgba(201,162,39,.2)}
+.ao-vivo-page .player:before{content:"\271D";position:absolute;inset:0;display:grid;place-items:center;font-size:250px;color:rgba(232,195,74,.13)}
+.ao-vivo-page .badge{position:absolute;top:18px;left:18px;background:#d00;color:#fff;font-weight:800;font-size:18px;padding:8px 16px;border-radius:8px;box-shadow:0 0 22px rgba(255,0,0,.65)}
+.ao-vivo-page .viewers{position:absolute;top:18px;right:18px;background:rgba(0,0,0,.65);color:#fff;padding:8px 14px;border-radius:20px}
+.ao-vivo-page .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:104px;height:104px;border-radius:50%;background:linear-gradient(180deg,#f22,#900);display:grid;place-items:center;color:#fff;font-size:44px;box-shadow:0 0 0 14px rgba(255,255,255,.13),0 18px 44px #000}
+.ao-vivo-page .caption{position:absolute;left:0;right:0;bottom:0;padding:52px 26px 20px;background:linear-gradient(transparent,rgba(0,0,0,.93));color:#fff}
+.ao-vivo-page .caption b{font-size:30px}
+.ao-vivo-page .caption p{font-size:18px;color:#f0dfae;margin-top:4px}
+.ao-vivo-page .bar{height:6px;background:rgba(255,255,255,.2);margin-top:16px;border-radius:4px}
+.ao-vivo-page .bar i{display:block;width:38%;height:100%;background:#e11;border-radius:4px}
+.ao-vivo-page aside{background:linear-gradient(180deg,#1d1508,#100b05);border:2px solid rgba(201,162,39,.53);border-radius:18px;padding:22px}
+.ao-vivo-page aside h2{color:#e8c34a;font-size:25px;margin:0 0 14px}
+.ao-vivo-page aside p,.ao-vivo-page aside li{font-size:17px;line-height:1.45;color:#f5ead2}
+.ao-vivo-page aside ul{padding-left:20px;margin:8px 0 18px}
+.ao-vivo-page .btn{display:block;text-align:center;font-weight:800;font-size:18px;text-decoration:none;border-radius:10px;padding:14px;margin-top:12px}
+.ao-vivo-page .btn.red{background:linear-gradient(180deg,#e11,#900);color:#fff}
+.ao-vivo-page .btn.gold{background:linear-gradient(180deg,#e8c34a,#a87d14);color:#1a1200}
+.ao-vivo-page .btn.ghost{border:2px solid #c9a227;color:#e8c34a}
+.ao-vivo-page .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.ao-vivo-page .card{background:#171208;border:1px solid rgba(201,162,39,.4);border-radius:14px;padding:20px}
+.ao-vivo-page .card b{color:#e8c34a;font-size:21px}
+.ao-vivo-page .card p{font-size:17px;margin-top:6px;line-height:1.4;color:#f5ead2}
+.ao-vivo-page .note{text-align:center;color:#cbbd93;font-size:15px;margin-top:22px}
+@media(max-width:760px){.ao-vivo-page{padding:24px 16px 32px}.ao-vivo-page h1{font-size:36px}.ao-vivo-page .grid,.ao-vivo-page .cards{grid-template-columns:1fr}.ao-vivo-page .caption{padding:34px 16px 14px}.ao-vivo-page .caption b{font-size:19px;line-height:1.25;display:block}.ao-vivo-page .caption p{font-size:15px}.ao-vivo-page .badge{font-size:13px;padding:6px 10px;top:12px;left:12px}.ao-vivo-page .viewers{display:none}.ao-vivo-page .play{width:46px;height:46px;font-size:20px;top:26%}}
+
