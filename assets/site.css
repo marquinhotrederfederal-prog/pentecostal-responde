@@ -6465,3 +6465,20 @@ html body:not(.home) main>section.block:not([id^="mapa"]):not([data-map-list]) .
 .book-card .book-info{max-width:560px;margin-inline:auto}
 .book-card .book-meta{text-align:center}
 .book-card .acts{justify-content:center}
+
+/* 29/12/2026 aprovado por Marcos: quatro quadros mesmo tamanho, sem pilares, painel Perguntas maior, contador em cima e embaixo */
+body.home .destaques-hoje{grid-auto-rows:1fr}
+body.home .destaque-hoje{height:100%}
+body.home .pr-panel{padding:30px 28px 32px!important}
+body.home .pr-panel h2{font-size:36px!important;margin:0 0 14px!important;display:block!important}
+body.home .pr-panel-grid{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:16px!important;margin:10px 0 6px!important;align-items:start}
+body.home .pr-panel-num{padding:10px 6px!important}
+body.home .pr-panel-num .n{font-size:48px!important;display:block!important;line-height:1.05!important}
+body.home .pr-panel-num .l{font-size:16px!important;display:block!important;margin-top:6px!important;line-height:1.35!important}
+body.home .pr-panel-visitantes .contador-hoje,body.home .pr-panel-visitantes .contador-hoje b{font-size:16px!important;display:block!important;margin-top:6px!important;line-height:1.35!important}
+body.home .pr-panel-periodos{display:block!important;font-size:15px!important;margin:12px 0!important;line-height:1.45!important}
+body.home .pr-panel-invite{display:block!important;font-size:16px!important;margin:12px auto!important;line-height:1.5!important;max-width:900px}
+body.home .pr-panel p[style],body.home .pr-panel-action{display:block!important;margin:14px 0 0!important;text-align:center!important}
+body.home .pr-panel p a,body.home .pr-panel-btn{font-size:17px!important;padding:11px 28px!important}
+@media (max-width:900px){body.home .pr-panel-grid{grid-template-columns:repeat(3,1fr)!important}}
+@media (max-width:640px){body.home .pr-panel{padding:22px 16px!important}body.home .pr-panel h2{font-size:27px!important}body.home .pr-panel-grid{grid-template-columns:repeat(2,1fr)!important}body.home .pr-panel-num .n{font-size:36px!important}body.home .pr-panel-num .l,body.home .pr-panel-visitantes .contador-hoje{font-size:14px!important}}
