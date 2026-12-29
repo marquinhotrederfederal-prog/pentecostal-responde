@@ -25,11 +25,11 @@
 <h1 id=aoVivoTitle>Culto <em>Ao Vivo</em></h1>
 <p class=sub>“Onde estiverem dois ou três reunidos em meu nome, aí estou eu no meio deles.” — Mateus 18.20</p>
 <div class=grid>
-<div class=player-col><section class=player aria-label="Vídeo de oração forte pentecostal"><iframe src="https://www.youtube-nocookie.com/embed/Hvd6jf_h7LI?rel=0&loop=1&playlist=Hvd6jf_h7LI" title="Oração Forte por Libertação e Milagres — Missionário David Miranda" loading=lazy allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class=badge>● ORAÇÃO FORTE</div></section><h2 class=video-title>Orando a Palavra</h2></div>
+<div class=player-col><section class=player aria-label="Vídeo de oração forte pentecostal"><iframe id=aoVivoPlayer src="https://www.youtube-nocookie.com/embed/Hvd6jf_h7LI?autoplay=1&mute=0&playsinline=1&rel=0&loop=1&playlist=Hvd6jf_h7LI&enablejsapi=1" title="Oração Forte por Libertação e Milagres — Missionário David Miranda" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class=badge>● ORAÇÃO FORTE</div><button type=button id=aoVivoSom hidden style="position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;background:linear-gradient(180deg,#e11,#900);color:#fff;border:2px solid #e8c34a;border-radius:12px;padding:14px 22px;font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 10px 34px rgba(0,0,0,.75);white-space:nowrap">🔊 Toque para ativar o som</button></section><h2 class=video-title>Orando a Palavra</h2></div>
 <aside><h2>Participe do culto</h2>
 <ul><li>Louvor e adoração</li><li>Leitura da Palavra</li><li>Pregação</li><li>Pedido de oração</li></ul>
 <p>Envie seu pedido e ore junto com a igreja, ao vivo.</p>
-<a class="btn red" href="#ao-vivo">▶ Assistir agora</a>
+<a class="btn red" id=aoVivoAssistir href="#ao-vivo">▶ Assistir agora</a>
 <a class="btn gold" href="../perguntar/">Pedido de oração</a>
 <a class="btn ghost" href="../contato/">Compartilhar o culto</a></aside>
 </div>
@@ -38,9 +38,70 @@
 <div class=card><b>Cultos anteriores</b><p>As gravações ficam guardadas para assistir e compartilhar depois.</p></div>
 <div class=card><b>Receba o aviso</b><p>Entre na lista e seja avisado quando o culto começar.</p></div>
 </div>
-<p class=note>Vídeo de hoje: <b>Oração Forte por Libertação e Milagres</b> — Missionário David Miranda, pelo YouTube. Toque no play e ore junto. <a href="https://www.youtube.com/watch?v=Hvd6jf_h7LI" target=_blank rel=noopener>Abrir no YouTube →</a></p>
+<p class=note>Vídeo de hoje: <b>Oração Forte por Libertação e Milagres</b> — Missionário David Miranda, pelo YouTube. O vídeo entra tocando ao abrir esta página; ore junto. <a href="https://www.youtube.com/watch?v=Hvd6jf_h7LI" target=_blank rel=noopener>Abrir no YouTube →</a></p>
 </section></main>
 <footer><div class=wrap><div><b>Pentecostal Responde</b><p>Site de perguntas e respostas bíblicas na visão pentecostal clássica da Assembleia de Deus. Textos originais, escritos para este projeto.</p><p><a class=mail href="../declaracao-de-fe/"><b>Em que cremos — Declaração de Fé Pentecostal →</b></a></p></div><div><b>pentecostalresponde.com.br</b><p>Perguntas e respostas bíblicas na visão pentecostal clássica, para estudar a Palavra e crescer na fé.</p><p><a class=mail href="../privacidade/">Privacidade e Termos →</a></p></div><div><b>Contato</b><p>Envie sua pergunta ou pedido de oração:<br><a class=mail href="mailto:contato@pentecostalresponde.com.br">contato@pentecostalresponde.com.br</a></p><p><a class=mail href="../contato/">Abrir a página de Contato →</a></p><p>WhatsApp: <a class=mail href="https://wa.me/5561984933614" target=_blank rel=noopener>(61) 98493-3614</a></p><p><a class=mail href="../doar/">Doar via Pix →</a></p></div></div></footer>
 <div class=pr-search-overlay id=prSearchOverlay role=dialog aria-modal=true aria-labelledby=prSearchTitle hidden><div class=pr-search-panel><div class=pr-search-head><h2 id=prSearchTitle>Buscar no Pentecostal Responde</h2><button type=button class=pr-search-close id=prSearchClose aria-label="Fechar busca">✕</button></div><form class=pr-search-form id=prSearchForm role=search><input id=prSearchInput type=search placeholder="Digite sua dúvida bíblica…" aria-label="Digite sua dúvida bíblica" autocomplete=off enterkeyhint=search><button type=button class=pr-search-clear id=prSearchClear aria-label="Limpar busca" hidden>Limpar</button><button type=submit>Buscar</button></form><p class=pr-search-status id=prSearchStatus role=status aria-live=polite>Perguntas, estudos, matérias do curso, amostras, sermões e páginas do site — pode digitar sem acento.</p><ul class=pr-search-results id=prSearchResults></ul></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var btn=document.getElementById('aoVivoSom');
+  var assistir=document.getElementById('aoVivoAssistir');
+  var player=null, tentouMudo=false;
+  function mostrarBotao(){ if(btn) btn.hidden=false; }
+  function esconderBotao(){ if(btn) btn.hidden=true; }
+  function tocarComSom(){
+    if(!player) return;
+    try{ player.unMute(); player.setVolume(100); player.playVideo(); }catch(e){}
+    setTimeout(function(){
+      try{
+        var estado=player.getPlayerState();
+        if(estado===1 && !player.isMuted()){ esconderBotao(); }
+        else if(estado===1 && player.isMuted()){ mostrarBotao(); }
+      }catch(e){}
+    },900);
+  }
+  function verificar(){
+    if(!player) return;
+    try{
+      var estado=player.getPlayerState();
+      if(estado===1){ // tocando
+        if(player.isMuted()) mostrarBotao(); else esconderBotao();
+      } else if(estado===3){ // carregando: espera mais um pouco
+        setTimeout(verificar,1800);
+      } else if(!tentouMudo){
+        // Navegador bloqueou o som automático: toca mudo e avisa.
+        tentouMudo=true;
+        try{ player.mute(); player.playVideo(); }catch(e){}
+        mostrarBotao();
+        setTimeout(verificar,1800);
+      } else {
+        mostrarBotao();
+      }
+    }catch(e){ mostrarBotao(); }
+  }
+  if(btn) btn.addEventListener('click',function(){ tocarComSom(); });
+  if(assistir) assistir.addEventListener('click',function(ev){
+    ev.preventDefault();
+    document.getElementById('ao-vivo').scrollIntoView({behavior:'smooth'});
+    tocarComSom();
+  });
+  window.onYouTubeIframeAPIReady=function(){
+    player=new YT.Player('aoVivoPlayer',{
+      events:{
+        onReady:function(){
+          try{ player.unMute(); player.setVolume(100); player.playVideo(); }catch(e){}
+          setTimeout(verificar,2200);
+        },
+        onStateChange:function(ev){
+          if(ev.data===1 && player && !player.isMuted()) esconderBotao();
+        }
+      }
+    });
+  };
+  var tag=document.createElement('script');
+  tag.src='https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+})();
+</script>
 </body></html>
