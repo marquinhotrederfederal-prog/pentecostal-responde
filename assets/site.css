@@ -6581,7 +6581,7 @@ body.home .pr-pastoral h2{font-size:clamp(2rem,3vw,2.9rem);line-height:1.12;marg
 .pr-pastoral-versiculo{max-width:none;margin:0;padding:20px;border-left:6px solid #e8c766;border-radius:0 14px 14px 0;background:rgba(255,255,255,.07);font-size:clamp(1.18rem,1.45vw,1.45rem);line-height:1.55}
 .pr-pastoral-oracao{display:block;margin-top:20px;color:#f5ead2;font-size:clamp(1.12rem,1.35vw,1.38rem);line-height:1.6}
 .pr-pastoral-ler{margin-top:24px;font-size:clamp(1.15rem,1.35vw,1.4rem)!important}
-@media (max-width:1100px){body.home .pr-pastoral{grid-template-columns:1fr 1fr}.pr-pastoral-col:last-child{grid-column:1/-1}}
+@media (max-width:1100px){body.home .pr-pastoral{grid-template-columns:1fr 1fr}.pr-pastoral-col:nth-child(3){grid-column:1/-1}}
 @media (max-width:700px){body.home .pr-pastoral{grid-template-columns:1fr;gap:24px;padding:32px 24px 30px}}
 
 /* Pastoral dentro do link: pergaminho mesmo (ordem de Marcos 2026-12-30), igual Artigo do Dia */
@@ -6589,3 +6589,8 @@ body.home .pr-pastoral h2{font-size:clamp(2rem,3vw,2.9rem);line-height:1.12;marg
 .caderneta-pastor::before,.caderneta-pastor::after{content:"";position:absolute;left:-16px;right:-16px;width:auto;height:38px;border-radius:19px;z-index:2;background:radial-gradient(circle at 19px 50%,#5d3a16 0 7px,#8a5a24 8px 12px,rgba(0,0,0,0) 13px),radial-gradient(circle at calc(100% - 19px) 50%,#5d3a16 0 7px,#8a5a24 8px 12px,rgba(0,0,0,0) 13px),linear-gradient(180deg,#a97c3c 0,#e9d3a1 18%,#f7ead0 38%,#e6cd96 62%,#b98c48 86%,#7d5522 100%);box-shadow:0 6px 14px rgba(60,38,8,.45),inset 0 -3px 6px rgba(90,58,20,.55),inset 0 3px 5px rgba(255,248,225,.8)}
 .caderneta-pastor::before{top:-19px;bottom:auto}
 .caderneta-pastor::after{bottom:-19px;top:auto}
+
+/* Versiculo fixo da Pastoral (ordem de Marcos 2026-12-30): embaixo do quadro e em todas as notas; so titulo/tema muda, ele nao */
+.pr-pastoral-fixo{grid-column:1/-1;display:block;margin-top:6px;padding-top:20px;border-top:1.5px solid rgba(232,199,102,.55);text-align:center;color:#c8d7ff;font-weight:700;font-size:clamp(1.15rem,1.5vw,1.5rem);line-height:1.55}
+.pr-pastoral-fixo b{color:#e8c766}
+.caderneta-fixo{margin-top:28px;padding-top:20px;border-top:2px solid rgba(138,59,18,.45);text-align:center;font-weight:700;color:#5a3a14;font-size:1.15rem;line-height:1.6}
