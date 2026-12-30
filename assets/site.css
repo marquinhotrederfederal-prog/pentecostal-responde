@@ -6601,3 +6601,10 @@ body.home .pr-pastoral h2{font-size:clamp(2rem,3vw,2.9rem);line-height:1.12;marg
 body.home .hero .wrap{padding-inline:clamp(16px,2vw,44px)}
 body.home .hero .inner{max-width:none}
 body.home .destaques-hoje{max-width:none;width:100%}
+
+/* Pergaminho da Pastoral padrao igual aos outros quatro (ordem de Marcos 2026-12-30):
+   mesma largura do pergaminho do Artigo/Estudo/Escatologia/Apocalipse (section.block
+   na .wrap de 1180px), sem o max-width menor de 880px. Titulo no mesmo tamanho. */
+.caderneta-pastor{max-width:none;width:100%}
+.caderneta-pastor h1{font-size:clamp(1.45rem,3vw,1.95rem);line-height:1.22}
+@media (max-width:560px){.caderneta-pastor h1{font-size:clamp(1.35rem,6vw,1.65rem)}}
