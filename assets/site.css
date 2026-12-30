@@ -6568,3 +6568,18 @@ body.home .pr-panel-numeros .pr-panel-num .l{font-size:15px!important}
 .caderneta-lista b{display:block;font-family:"Bitter",Georgia,serif;font-size:1.25rem;color:#33240f}
 .caderneta-lista span{display:block;margin-top:4px;color:#6b4d22;font-weight:700}
 @media (max-width:560px){.caderneta-pastor{padding-left:48px}.caderneta-pastor::before{left:30px}}
+
+/* Pastoral distribuida (correcao de Marcos 2026-12-30): 3 colunas, letra maior, mais conteudo, sem centralizar tudo */
+body.home .pr-pastoral{display:grid!important;grid-template-columns:1.05fr 1.25fr 1fr;gap:34px;text-align:left!important;padding:42px 44px 38px;align-items:start}
+body.home .pr-pastoral-col{display:block;min-width:0}
+body.home .pr-pastoral h2{font-size:clamp(2rem,3vw,2.9rem);line-height:1.12;margin:8px 0 0}
+.pr-pastoral-rotulo{margin-top:0!important;font-size:clamp(1.15rem,1.4vw,1.45rem);letter-spacing:.04em;text-transform:uppercase}
+.pr-pastoral-data{display:block;margin-top:12px;color:#c8d7ff;font-weight:700;font-size:clamp(1.05rem,1.25vw,1.3rem);line-height:1.45}
+.pr-pastoral-tema{margin-top:20px;font-size:clamp(1.9rem,2.6vw,2.7rem);line-height:1.18}
+.pr-pastoral-texto{max-width:none;margin:0;font-size:clamp(1.25rem,1.55vw,1.55rem);line-height:1.62}
+.pr-pastoral-passos{display:block;margin-top:22px;padding:18px 20px;border:1.5px dashed rgba(232,199,102,.65);border-radius:14px;background:rgba(255,255,255,.06);color:#fff;font-size:clamp(1.12rem,1.35vw,1.38rem);line-height:1.6}
+.pr-pastoral-versiculo{max-width:none;margin:0;padding:20px;border-left:6px solid #e8c766;border-radius:0 14px 14px 0;background:rgba(255,255,255,.07);font-size:clamp(1.18rem,1.45vw,1.45rem);line-height:1.55}
+.pr-pastoral-oracao{display:block;margin-top:20px;color:#f5ead2;font-size:clamp(1.12rem,1.35vw,1.38rem);line-height:1.6}
+.pr-pastoral-ler{margin-top:24px;font-size:clamp(1.15rem,1.35vw,1.4rem)!important}
+@media (max-width:1100px){body.home .pr-pastoral{grid-template-columns:1fr 1fr}.pr-pastoral-col:last-child{grid-column:1/-1}}
+@media (max-width:700px){body.home .pr-pastoral{grid-template-columns:1fr;gap:24px;padding:32px 24px 30px}}
