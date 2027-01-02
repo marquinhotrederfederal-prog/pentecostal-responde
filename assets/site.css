@@ -6608,3 +6608,26 @@ body.home .destaques-hoje{max-width:none;width:100%}
 .caderneta-pastor{max-width:none;width:100%}
 .caderneta-pastor h1{font-size:clamp(1.45rem,3vw,1.95rem);line-height:1.22}
 @media (max-width:560px){.caderneta-pastor h1{font-size:clamp(1.35rem,6vw,1.65rem)}}
+
+/* Auditoria de padrao (2027-01-02, leva aprovada por Marcos): menu inteiro
+   visivel em janela estreita e celular (Mapas e Doar a vista, frase inteira,
+   sem rolagem escondida) e painel de numeros em grade igual. */
+@media (max-width:900px){
+  header .menu-btn{display:none!important}
+  header nav#mainNav{position:static!important;display:flex!important;flex:1 1 100%;order:4;width:auto;max-width:100%;margin:0;padding:4px 0 6px;flex-direction:row;flex-wrap:wrap!important;align-items:center;justify-content:center;gap:2px 4px;background:transparent;border:0;box-shadow:none;max-height:none;overflow:visible}
+  header nav#mainNav>a,header nav#mainNav>.nav-item{width:auto;flex:0 0 auto}
+  header nav#mainNav>a,header nav#mainNav>.nav-item>button.nav-toggle,body.home header nav#mainNav>a,body.home header nav#mainNav button.nav-toggle{font-size:14px;padding:7px 8px;min-height:34px;white-space:nowrap}
+  header nav#mainNav .nav-full{display:inline!important}
+  header nav#mainNav .nav-short{display:none!important}
+  header nav#mainNav .nav-item{position:relative}
+  header nav#mainNav .submenu{position:absolute;top:calc(100% + 8px);left:0;right:auto;width:min(520px,calc(100vw - 16px));max-width:calc(100vw - 16px);max-height:calc(100dvh - 160px);overflow-y:auto;z-index:60}
+  header nav#mainNav .nav-item-right .submenu{left:auto;right:0}
+  body.home .pr-panel-numeros .pr-panel-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  body.home .pr-panel-numeros .pr-panel-visitantes{grid-column:auto!important}
+}
+@media (max-width:560px){
+  body.home .pr-panel-numeros .pr-panel-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  body.home .pr-panel-numeros .pr-panel-visitantes{grid-column:auto!important}
+}
+
+@media (max-width:900px){header nav#mainNav .nav-toggle .chev{display:inline-block!important;width:.82em;height:.82em;flex:0 0 .82em}}
