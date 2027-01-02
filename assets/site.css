@@ -6631,3 +6631,212 @@ body.home .destaques-hoje{max-width:none;width:100%}
 }
 
 @media (max-width:900px){header nav#mainNav .nav-toggle .chev{display:inline-block!important;width:.82em;height:.82em;flex:0 0 .82em}}
+
+/* Arrumacao da letra (2027-01-02, leva aprovada por Marcos): camada final no
+   padrao leitura 18, pasta 25/17, titulo de pagina 32, livro/item 20,
+   botao/campo 17, rotulo 16, metadado 14, rodape 15. Neutraliza a classe
+   antiga area-letras-menores e as camadas de reducao onde elas venciam o
+   resgate. Nao encolhe nada que ja estava no padrao ou acima; quadros da
+   inicial, titulo com fogo, versiculos fixos e mapas (rotulo cqw) intactos. */
+
+/* Base e genericos */
+body main>section.block:not([id^="mapa"]):not([data-map-list]),
+body.area-letras-menores main>section.block:not([id^="mapa"]):not([data-map-list]){font-size:18px!important}
+body main>section.block h1,body.area-letras-menores main>section.block h1{font-size:32px!important;line-height:1.22}
+body main>section.block .sec-head h1,body main>section.block .sec-head h2,
+body main>section.block>h1,body main>section.block>h2,
+body .estudo-hero h1,body #livrosTitle,body .caderneta-pastor h1{font-size:32px!important;line-height:1.22}
+body main>section.block h2{font-size:22px!important}
+body main>section.block h3{font-size:20px!important}
+body main>section.block h4,body main>section.block .study-main h4,
+body main>section.block .dic-body h4,body main>section.block .dic-position h4,
+body main>section.block .gal-text h4,body main>section.block .gal-others h4{font-size:19px!important}
+body main>section.block h5,body main>section.block h6{font-size:18px!important}
+body main>section.block th{font-size:17px!important}
+body main>section.block figcaption,body .gal-figure figcaption,body .study-cover figcaption{font-size:14px!important}
+body main>section.block summary{font-size:18px!important}
+body main>section.block dt,body main>section.block dd{font-size:17px!important}
+body main>section.block label{font-size:16px!important}
+body footer,body footer a{font-size:15px!important}
+body footer p,body footer a.mail{font-size:15px!important}
+body footer b{font-size:16px!important}
+/* pastas/cartao padrao vencem o generico */
+body main>section.block .cards .card h2,body main>section.block .cards .card h3,
+body main>section.block .card h3,body main>section.block section:has(#artTitle) .cards .card h3{font-size:25px!important}
+body main>section.block .cards .card p,body main>section.block .card p,
+body main>section.block section:has(#artTitle) .cards .card p{font-size:17px!important}
+body .go,body .cards .card .go,body .theme-card .go,body .theme-back{font-size:17px!important}
+
+/* Menu, marca, submenu, topo */
+body header nav#mainNav{flex-wrap:wrap!important}
+body header nav#mainNav>a,body header nav#mainNav>.nav-item>button.nav-toggle,
+body.home header nav#mainNav>a,body.home header nav#mainNav button.nav-toggle,
+body header nav>a,body header button.nav-toggle,body header a.donate-link,body header a.cta{font-size:17px!important}
+body header nav .submenu a b{font-size:25px!important;line-height:1.2}
+body header nav .submenu a.sub b{font-size:23px!important}
+body header nav .submenu a span{font-size:17px!important;line-height:1.4}
+body header nav .submenu-group{font-size:14px!important}
+body header .brand b{font-size:18px!important}
+body.home header .brand b{font-size:20.5px!important}
+body header .brand small{font-size:13px!important}
+body header .search-btn,body header .ask-btn,body header .search-btn-label,body header .menu-btn{font-size:17px!important}
+
+/* Busca global e campos/formularios */
+body .pr-search-form input,body .pr-search-form button,body .pr-search-empty,body .pr-search-close{font-size:17px!important}
+body .pr-search-title{font-size:20px!important}
+body .pr-search-snippet{font-size:17px!important}
+body .pr-search-type,body .pr-search-status{font-size:14px!important}
+body .field input,body .field select,body .field textarea,
+body form.askform .field input,body form.askform .field select,body form.askform .field textarea,
+body .theme-search input,body .study-search input,body .hymn-search,
+body .bib-pick input,body .bib-pick select,body .st-search input,body .st-search button,
+body .pix-code textarea{font-size:17px!important}
+body form.askform label,body .field label,body .bib-pick label{font-size:16px!important}
+
+/* Neutralizar area-letras-menores: leitura e cartoes */
+body.area-letras-menores main>section.block .study-book-text p,
+body main>section.block .study-book-text p,body main>section.block .study-book-text ol,
+body main>section.block .study-book-text ul,body main>section.block .study-book-text li,
+body.area-letras-menores main>section.block .pb-band p,
+body.area-letras-menores main>section.block .pb-band blockquote,
+body.area-letras-menores main>section.block .pb-page-band blockquote,
+body.area-letras-menores main>section.block .verse blockquote,
+body main>section.block .verse blockquote,body main>section.block .ask .verse blockquote,
+body main>section.block .rec p{font-size:18px!important}
+body.area-letras-menores main>section.block .pb-door p,
+body.area-letras-menores main>section.block .gal-card-body p,
+body.area-letras-menores main>section.block .gal-folder-body p,
+body main>section.block .scholar-card p{font-size:17px!important}
+body .pb-door .pb-door-meta,body .pb-door .pb-door-go{font-size:15px!important}
+body .pb-door .pb-door-go{font-size:17px!important}
+body .pb-band .pb-tag,body .pb-tag,body .tag{font-size:14px!important}
+body .pb-door h3{font-size:25px!important}
+body .bib-title,body .st-hero h2,body .theme-banner h2,body .donate-head h2,body .pb-band h2{font-size:32px!important}
+body #apologetica .apo-desc,body .apo-desc,body .q-row .apo-desc{font-size:17px!important}
+body .scholar-card .role{font-size:16px!important}
+body .scholar-card .works{font-size:17px!important}
+
+/* Indice de Temas */
+body .theme-card b,body.area-letras-menores main>section.block .theme-card b{font-size:21px!important}
+body .theme-card span,body.area-letras-menores main>section.block .theme-card span{font-size:16px!important}
+body .theme-card .n,body.area-letras-menores main>section.block .theme-card .n,body .count{font-size:14px!important}
+body .theme-intro,body .pb-intro{font-size:18px!important}
+
+/* Perguntas, trilha, referencias */
+body .pagebar,body .pagebar .here{font-size:14px!important}
+body .q-row .qtxt>span,body #artigoDiaList .qtxt>span{font-size:14px!important}
+body .q-row .arr,body .dic-item .arr,body #artigoDiaList .arr{font-size:14px!important}
+
+/* Frases de Pensadores */
+body .frases-autor .gal-text .frase-card,body .frase-card{font-size:18px!important}
+body .frases-autor .frase-autor,body .frase-autor{font-size:16px!important}
+body .frases-autor .gal-origin,body .gal-card-body .gal-origin,body .gal-origin{font-size:14px!important}
+
+/* Listas: sonhos, livros, biografias, dicionario, mapas */
+body .sonho-item b{font-size:20px!important}
+body .sonho-item span{font-size:17px!important}
+body .sonho-card b{font-size:20px!important}
+body .sonho-card span{font-size:17px!important}
+body .gal-count{font-size:15px!important}
+body .egw-card b{font-size:20px!important}
+body .egw-card span,body .egw-card>span{font-size:17px!important}
+body .egw-cat{font-size:14px!important}
+body .egw-hero h3{font-size:32px!important}
+body .egw-num{font-size:16px!important}
+body .cb-card b,body .rev-card b{font-size:20px!important}
+body .cb-card span,body .rev-card span{font-size:17px!important}
+body .arm-name,body .frases-home .arm-name{font-size:20px!important}
+body .arm-dates{font-size:15px!important}
+body .arm-letter h3{font-size:25px!important}
+body .dic-item b{font-size:20px!important}
+body .dic-resumo,body .dic-item .dic-resumo{font-size:17px!important}
+body .dic-cat{font-size:14px!important}
+body .dic-letters a,body .dic-letters span{font-size:17px!important}
+body .dic-literal span{font-size:17px!important}
+body .dic-item .dic-lit,body .dic-item .dic-orig{font-size:14px!important}
+body .map-card h3,body .mapas .card h3{font-size:25px!important}
+body .map-era{font-size:14px!important}
+body .map-go,body .map-pager-link b{font-size:17px!important}
+body .map-pager-link span{font-size:14px!important}
+body .pilha b{font-size:20px!important}
+body .pilha span{font-size:17px!important}
+body .momento .rotulo{font-size:16px!important}
+body .monte-miniaturas button span{font-size:17px!important}
+body .foto b,body .video-thumb b{font-size:20px!important}
+body .video-thumb span{font-size:17px!important}
+body .book-link .bl-title{font-size:20px!important}
+body .book-link .bl-desc{font-size:17px!important}
+body .book-link .bl-go,body .bl-go{font-size:17px!important}
+body .theo-card span,body .theo-pos span{font-size:17px!important}
+body .theo-card h3{font-size:21px!important}
+
+/* Cartoes e componentes avulsos */
+body .apo-pager-link b{font-size:17px!important}
+body .apo-pager-link span{font-size:14px!important}
+body .apo-jump-card span,body .apo-jump-card span:last-child{font-size:17px!important}
+body .apo-jump-card b,body .apo-card b,body .apo-jump-card .apo-jump-num,body .apo-jump-num{font-size:20px!important}
+body .theme-chips a,body .gal-chips a,body .apo-pill{font-size:17px!important}
+body .cats .cat b,body .cat b{font-size:20px!important}
+body .cats .cat span,body .cat span{font-size:17px!important}
+body .cat .n,body .dic-choice .n{font-size:14px!important}
+body .field-card b{font-size:20px!important}
+body .field-card span{font-size:17px!important}
+body .empty b{font-size:20px!important}
+body .gal-card-body h4{font-size:20px!important}
+body .gal-result b{font-size:20px!important}
+body .gal-result span{font-size:17px!important}
+body .gal-card h2,body .gal-card h3,body .theme-card h2,body .theme-card h3{font-size:25px!important}
+body .study-link b,body .study-link.wide b{font-size:20px!important}
+body .study-link span,body .study-link-go{font-size:17px!important}
+body .study-source{font-size:17px!important}
+body .study-refs,body .theo-refs,body .hist-era .refs{font-size:16px!important}
+body .study-date b,body .study-date span,body .study-date small{font-size:14px!important}
+body .st-verse .txt{font-size:18px!important}
+body .st-result .gloss{font-size:17px!important}
+body .lang-card span{font-size:17px!important}
+body .orig,body .st-result .orig{font-size:14px!important}
+
+/* Botoes, abas, Biblia */
+body main .hub-tab,body main .fbtn,body main .month-tab,body main .bib-vpill,
+body .st-chip,body .st-action,body .st-sense-chip,body .st-nav button,body .st-tabs button,
+body .bib-navpill,body .bib-navbtn,body .bib-go,body .bib-action,body .bib-family-chip,
+body .bib-chapters button,body .bib-books button,body .bib-reader button{font-size:17px!important}
+body .bib-vlabel,body .bib-rverse .n,body .bib-meta span,body .bib-meta b,
+body .bib-family-chip span,body .bib-link .bib-theme,body .bib-num,body .bib-credits,
+body .bib-family,body .bib-cover-pair span,body .bib-paper-foot{font-size:14px!important}
+body .bib-cardhead b{font-size:20px!important}
+body .bib-hint{font-size:15px!important}
+
+/* Doar, curso, pix, planos, passos */
+body .donate-step b,body .donate-step span,body .donate-tabs button,
+body .donate-amount,body .donate-amount-other,body .donate-monthly{font-size:17px!important}
+body .donate-amount-hint{font-size:15px!important}
+body .buy-step b,body .buy-step span,body .miss-step b,body .miss-step span,
+body .pix-box p,body .pix-data span,body .pix-data b,body .pay-card p,body .pay-card span,
+body .pix-copy{font-size:17px!important}
+body .pix-qr-cap,body .hint,body .curso-facts span{font-size:15px!important}
+body .curso-group span{font-size:17px!important}
+body .plan-today .reading{font-size:18px!important}
+body .plan-day .r,body .plan-day .d{font-size:17px!important}
+body .plan-progress span,body .plan-today label{font-size:16px!important}
+body .ao-vivo-page aside p,body .ao-vivo-page aside li{font-size:18px!important}
+body .ao-vivo-page .card p{font-size:17px!important}
+
+/* Pergaminho dos quadros e selos */
+body .pergaminho-verso blockquote{font-size:18px!important}
+body .pergaminho-verso cite{font-size:15px!important}
+body .pergaminho-ornamento{font-size:14px!important}
+body .perg-front small{font-size:12px!important}
+body .perg-front b{font-size:17px!important}
+body .area-kicker,body .st-kicker{font-size:14px!important}
+body.home .destaque-rotulo{font-size:15px!important}
+body.home .hero .chip{font-size:17px!important}
+body .lyrics{font-size:18px!important}
+body .bio-role{font-size:17px!important}
+body .bio-years,body .bio-credit{font-size:14px!important}
+body .hist-when,body .timeline .when,body .week-card .when{font-size:14px!important}
+body .fe-index a{font-size:17px!important}
+body .fe-num,body .materia-k,body .materia-num{font-size:14px!important}
+body .materia-body .materia-next{font-size:17px!important}
+body .armor-card .piece,body .armor-card .practice,body .compare-row .point{font-size:17px!important}
+body .contact .mail a.addr{font-size:17px!important}
